@@ -1,65 +1,61 @@
 ---
 import '../styles/global.css';
-import { buildDateAttr, buildDateDe, buildYear } from '../data/build';
+import { buildDateAttr, buildDateDe, buildDateEn, buildYear } from '../data/build';
+import { type Lang, type PageKey, LANGS, path, asset, isTranslated, t, SITE, CALENDLY, SOCIAL } from '../i18n';
 
 export interface Props {
-  title?: string;
-  description?: string;
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  description: string;
   image?: string;
   ogType?: 'website' | 'article' | 'profile';
   jsonLd?: unknown;
 }
 
-const {
-  title = 'Freimoser — AI Engineering & Automation',
-  description = 'S. Thomas Freimoser — KI-gestützte Automatisierung, Data Engineering und intelligente Agenten-Systeme.',
-  image = 'og-image.png',
-  ogType = 'website',
-  jsonLd,
-} = Astro.props;
+const { lang, page, title, description, image = 'og-image.png', ogType = 'website', jsonLd } = Astro.props;
+const l = t(lang);
+const other: Lang = lang === 'de' ? 'en' : 'de';
 
-const base = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const currentPath = Astro.url.pathname;
+const canonical = new URL(path(page, lang), SITE).href;
+const ogImage = new URL(asset(image), SITE).href;
+const translated = isTranslated(page);
+const alternates = translated
+  ? LANGS.map((code) => ({ code, href: new URL(path(page, code), SITE).href }))
+  : [];
+// Auf Rechtstexten führt der Umschalter zur englischen Startseite.
+const switchHref = translated ? path(page, other) : path('home', other);
 
-const homeHref = base;
-const projekteHref = `${base}projekte/`;
-const ueberHref = `${base}ueber-mich/`;
-const kontaktHref = `${base}kontakt/`;
-const impressumHref = `${base}impressum/`;
-const datenschutzHref = `${base}datenschutz/`;
-const faviconHref = `${base}favicon.svg`;
-
-const siteUrl = Astro.site ?? new URL('https://freimoser.de');
-// Trailing Slash erzwingen, damit Canonical und Sitemap identisch sind (build.format: 'directory')
-const canonicalPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
-const canonical = new URL(canonicalPath, siteUrl).href;
-const ogImage = new URL(`${base}${image}`, siteUrl).href;
-
-const isHome =
-  !currentPath.includes('projekte') &&
-  !currentPath.includes('ueber-mich') &&
-  !currentPath.includes('kontakt') &&
-  !currentPath.includes('impressum') &&
-  !currentPath.includes('datenschutz');
+const navItems: { key: PageKey; label: string }[] = [
+  { key: 'home', label: l.nav.home },
+  { key: 'projects', label: l.nav.projects },
+  { key: 'about', label: l.nav.about },
+  { key: 'contact', label: l.nav.contact },
+];
+const updated = lang === 'de' ? buildDateDe : buildDateEn;
 ---
 
 <!doctype html>
-<html lang="de">
+<html lang={l.htmlLang}>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href={faviconHref} />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#05070d" />
   <meta name="author" content="S. Thomas Freimoser" />
+  <meta name="theme-color" content="#05070d" />
+  <meta name="color-scheme" content="dark" />
   <link rel="canonical" href={canonical} />
+  {alternates.map((a) => <link rel="alternate" hreflang={a.code} href={a.href} />)}
+  {translated && <link rel="alternate" hreflang="x-default" href={new URL(path(page, 'de'), SITE).href} />}
+  <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+  <link rel="icon" href={asset('favicon.ico')} sizes="any" />
+  <link rel="sitemap" href={asset('sitemap-index.xml')} />
 
   <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="Freimoser" />
-  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale" content={l.ogLocale} />
+  <meta property="og:locale:alternate" content={t(other).ogLocale} />
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -67,80 +63,95 @@ const isHome =
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Freimoser — AI Engineering & Automation" />
-
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@freimoser" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
 
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#inhalt">{l.skip}</a>
 
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href={homeHref} class="nav-logo">Frei<span>moser</span></a>
-      <button class="nav-toggle" id="navToggle" aria-label="Navigation umschalten" aria-expanded="false">
-        <span class="nav-toggle-icon" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li>
-          <a href={homeHref} aria-current={isHome ? 'page' : undefined}>Home</a>
-        </li>
-        <li>
-          <a href={projekteHref} aria-current={currentPath.includes('projekte') ? 'page' : undefined}>Projekte</a>
-        </li>
-        <li>
-          <a href={ueberHref} aria-current={currentPath.includes('ueber-mich') ? 'page' : undefined}>Über mich</a>
-        </li>
-        <li>
-          <a href={kontaktHref} aria-current={currentPath.includes('kontakt') ? 'page' : undefined}>Kontakt</a>
-        </li>
-      </ul>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href={path('home', lang)} class="logo" aria-label="Freimoser — Start">
+        <span class="logo-mark" aria-hidden="true">F</span>
+        Freimoser
+      </a>
+      <nav aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
+        <ul class="nav-links" id="navLinks">
+          {navItems.map((item) => (
+            <li>
+              <a href={path(item.key, lang)} aria-current={page === item.key ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+          <li class="nav-links-book">
+            <a href={CALENDLY} target="_blank" rel="noopener" class="btn btn-primary">{l.book} <span class="arrow">→</span></a>
+          </li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href={switchHref} class="lang-switch" hreflang={other} lang={other} aria-label={l.switchLabel}>{l.switchShort}</a>
+        <a href={CALENDLY} target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-book">{l.book}</a>
+        <button class="nav-toggle" id="navToggle" aria-label={l.navToggle} aria-expanded="false" aria-controls="navLinks">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
-  </nav>
+  </header>
 
-  <main>
+  <main id="inhalt">
     <slot />
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="name">Frei<span>moser</span></span>
-        <span class="footer-copy">&copy; {buildYear} · AI Engineering & Automation</span>
-        <span class="footer-updated">
-          Zuletzt aktualisiert: <time datetime={buildDateAttr}>{buildDateDe}</time>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href={path('home', lang)} class="logo">
+            <span class="logo-mark" aria-hidden="true">F</span>
+            Freimoser
+          </a>
+          <p>{l.footerTagline}</p>
+        </div>
+        <div class="footer-col">
+          <h4>{lang === 'de' ? 'Seiten' : 'Pages'}</h4>
+          <ul>
+            {navItems.map((item) => <li><a href={path(item.key, lang)}>{item.label}</a></li>)}
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>{lang === 'de' ? 'Profile' : 'Elsewhere'}</h4>
+          <ul>
+            <li><a href={SOCIAL.github} target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href={SOCIAL.linkedin} target="_blank" rel="noopener me">LinkedIn</a></li>
+            <li><a href={SOCIAL.x} target="_blank" rel="noopener me">X / Twitter</a></li>
+            <li><a href={CALENDLY} target="_blank" rel="noopener">Calendly</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; {buildYear} S. Thomas Freimoser · {l.updated}: <time datetime={buildDateAttr}>{updated}</time></span>
+        <span>
+          <a href={path('impressum', lang)}>{l.impressum}</a> ·
+          <a href={path('datenschutz', lang)}>{l.datenschutz}</a>
         </span>
       </div>
-      <ul class="footer-links">
-        <li><a href="https://github.com/freimoser" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/thomas-freimoser/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href={impressumHref}>Impressum</a></li>
-        <li><a href={datenschutzHref}>Datenschutz</a></li>
-      </ul>
     </div>
   </footer>
 
   <script>
     const toggle = document.getElementById('navToggle');
     const links = document.getElementById('navLinks');
-    toggle?.addEventListener('click', () => {
-      const open = links?.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    links?.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        links.classList.remove('open');
-        toggle?.setAttribute('aria-expanded', 'false');
-      });
-    });
+    const setOpen = (open: boolean) => {
+      links?.classList.toggle('open', open);
+      toggle?.setAttribute('aria-expanded', String(open));
+    };
+    toggle?.addEventListener('click', () => setOpen(!links?.classList.contains('open')));
+    links?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
   </script>
 </body>
 </html>

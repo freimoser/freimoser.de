@@ -13,7 +13,11 @@ const seiten = [
   ['Startseite', '/', 'Überblick über Schwerpunkte und die wichtigsten Projekte.'],
   ['Projekte', '/projekte/', 'Alle Projekte nach Themen sortiert, jeweils mit Beschreibung und Link.'],
   ['Über mich', '/ueber-mich/', 'Hintergrund, beruflicher Schwerpunkt, Tech-Stack und eingesetzte KI-Werkzeuge.'],
-  ['Kontakt', '/kontakt/', 'Kontaktwege und Profile.'],
+  ['Kontakt', '/kontakt/', 'Kontaktwege, Terminbuchung über Calendly und Profile.'],
+  ['English: Home', '/en/', 'English version of the home page, including the FAQ.'],
+  ['English: Projects', '/en/projects/', 'All projects with English descriptions.'],
+  ['English: About', '/en/about/', 'Background, focus areas and tools, in English.'],
+  ['English: Contact', '/en/contact/', 'Contact options and call booking, in English.'],
 ];
 
 const zeile = (titel: string, url: string, text: string) => `- [${titel}](${url}): ${text}`;
@@ -30,7 +34,7 @@ export const GET: APIRoute = () => {
     'Schwerpunkte sind KI-gestützte Automatisierung, Data Engineering, LLM-Agenten sowie ' +
       'Praxis-IT und Datenformate im Gesundheits- und Veterinärbereich (GDT, LDT/BDT, HL7 v2, ' +
       'FHIR, CDA, DICOM). Ein Großteil der Werkzeuge läuft vollständig im Browser: ohne Konto, ' +
-      'ohne Server und ohne Datei-Upload. Inhaltssprache ist Deutsch.',
+      'ohne Server und ohne Datei-Upload. Die Website ist zweisprachig: Deutsch unter /, Englisch unter /en/.',
     '',
     '## Website',
     '',
@@ -48,7 +52,7 @@ export const GET: APIRoute = () => {
   // Startseite. Als Liste formatiert, damit die Struktur der llms.txt-Konvention
   // (H2 + Liste) erhalten bleibt.
   teile.push('', '## Häufige Fragen', '');
-  for (const f of faqItems) {
+  for (const f of faqItems('de')) {
     teile.push(`- **${f.q}** ${f.a}`);
   }
 

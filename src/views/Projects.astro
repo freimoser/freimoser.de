@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { groups, allProjects, localize } from '../data/projects';
+import { buildDateIso } from '../data/build';
+import { type Lang, path, t, SITE } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = t(lang);
+const n = allProjects.length;
+
+const copy = {
+  de: {
+    title: `Projekte — ${n} Websites, Apps & Tools | Freimoser`,
+    description: `Portfolio von S. Thomas Freimoser: ${n} eigene Websites, Apps und Tools, von Tiermedizin in Zahlen über BierDurst bis Meta Awards. Viele davon laufen komplett im Browser.`,
+    label: 'Portfolio',
+    h1: 'Projekte',
+    lead: 'Websites, Apps und Tools, die ich neben meinem Job selbst gebaut habe und betreibe. Alle live, alle mit eigenem Thema.',
+    all: 'Alle',
+    projects: 'Projekte',
+  },
+  en: {
+    title: `Projects — ${n} websites, apps & tools | Freimoser`,
+    description: `Portfolio of S. Thomas Freimoser: ${n} websites, apps and tools of his own, from Tiermedizin in Zahlen to BierDurst and Meta Awards. Many of them run entirely in the browser.`,
+    label: 'Portfolio',
+    h1: 'Projects',
+    lead: 'Websites, apps and tools I have built and run myself alongside my job. All live, each with its own topic. Most project sites are in German.',
+    all: 'All',
+    projects: 'projects',
+  },
+}[lang];
+
+const pageUrl = new URL(path('projects', lang), SITE).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${pageUrl}#page`,
+  url: pageUrl,
+  name: copy.title,
+  description: copy.description,
+  inLanguage: l.inLanguage,
+  dateModified: buildDateIso,
+  isPartOf: { '@id': `${SITE}/#website` },
+  author: { '@id': `${SITE}/#person` },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: n,
+    itemListElement: allProjects.map((p, i) => {
+      const lp = localize(p, lang);
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': 'CreativeWork', name: lp.name, url: p.url, description: lp.description, creator: { '@id': `${SITE}/#person` } },
+      };
+    }),
+  },
+};
+---
+
+<Layout lang={lang} page="projects" title={copy.title} description={copy.description} jsonLd={jsonLd}>
+
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow"><span class="idx">{n}</span> {copy.label}</p>
+      <h1>{copy.h1}</h1>
+      <p class="lead">{copy.lead}</p>
+      <div class="filter" role="group" aria-label={lang === 'de' ? 'Nach Bereich filtern' : 'Filter by area'}>
+        <button type="button" data-filter="all" aria-pressed="true">{copy.all}<span class="count">{n}</span></button>
+        {groups.map((g) => (
+          <button type="button" data-filter={g.id} aria-pressed="false">
+            {lang === 'en' ? g.titleEn : g.title}<span class="count">{g.projects.length}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--s-9);">
+    <div class="container">
+      {groups.map((g) => (
+        <div class="pf-group" id={g.id} data-group={g.id}>
+          <div class="pf-group-head">
+            <div>
+              <h2>{lang === 'en' ? g.titleEn : g.title}</h2>
+              <p>{lang === 'en' ? g.introEn : g.intro}</p>
+            </div>
+            <span class="n">{String(g.projects.length).padStart(2, '0')} {copy.projects}</span>
+          </div>
+          <div class="pf-grid">
+            {g.projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+</Layout>
+
+<script>
+  // Progressive Verbesserung: Ohne JavaScript sind alle Gruppen sichtbar.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const groupEls = document.querySelectorAll<HTMLElement>('[data-group]');
+  const apply = (id: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+    groupEls.forEach((g) => { g.hidden = id !== 'all' && g.dataset.group !== id; });
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.filter ?? 'all';
+    apply(id);
+    history.replaceState(null, '', id === 'all' ? location.pathname : `#${id}`);
+  }));
+  const hash = location.hash.slice(1);
+  if (hash && [...groupEls].some((g) => g.dataset.group === hash)) apply(hash);
+</script>

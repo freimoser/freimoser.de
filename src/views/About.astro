@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { allProjects, browserOnlyCount } from '../data/projects';
+import { buildDateIso } from '../data/build';
+import { type Lang, path, t, SITE, CALENDLY, SOCIAL } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = t(lang);
+const n = allProjects.length;
+
+const stack = ['Python', 'TypeScript', 'Astro', 'React', 'Next.js', 'SQL', 'API Design'];
+const aiTools = ['Claude / Anthropic', 'OpenAI GPT-5', 'Grok / xAI', 'Gemini', 'Kimi / Moonshot', 'Devin', 'OpenCode', 'OpenRouter', 'LLM Agents'];
+
+const copy = {
+  de: {
+    title: 'Über mich — S. Thomas Freimoser | Freimoser',
+    description: 'S. Thomas Freimoser — VP Data Analytics & Automation bei Petleo, Bootstrapped Entrepreneur und AI Engineer aus München, remote-first.',
+    label: 'Über mich',
+    h1a: 'Wer ich bin &',
+    h1b: 'was ich tue.',
+    lead: 'Bootstrapped Entrepreneur und AI-Enthusiast. Ich komme aus München und arbeite remote an der Schnittstelle von künstlicher Intelligenz und echter Produktivität.',
+    spec: [
+      ['rolle', 'VP Data Analytics & Automation'],
+      ['bei', 'Petleo'],
+      ['basis', 'München · remote-first'],
+      ['projekte', `${n} live`],
+    ],
+    bgTitle: 'Mein Background',
+    bg: [
+      'Als <strong>VP Data Analytics & Automation bei Petleo</strong> verantworte ich die Datenstrategie und die Automatisierungs-Pipelines des Unternehmens — von der Architektur bis zum laufenden Betrieb.',
+      `Parallel dazu baue und betreibe ich eigene Projekte: <strong>${n} Websites, Apps und Datenprojekte</strong>, von Ratgebern mit Rechnern über Datenbanken bis zu Viewern für medizinische Datenformate. Ohne Investoren, ohne Team, mit KI als Hebel.`,
+    ],
+    driveTitle: 'Was mich antreibt',
+    drive: [
+      'KI ist kein Hype — sie ist das produktivste Werkzeug seit dem Internet. Ich bin überzeugt, dass die Kombination aus verschiedenen Modellen (Claude, GPT, Grok, Gemini, Kimi) und cleverer Automatisierung Unternehmen massiv Zeit und Geld spart.',
+      'Meine Projekte sind praktisch, ergebnisorientiert und liefern echten Mehrwert.',
+    ],
+    howTitle: 'Wie ich arbeite',
+    how: [
+      ['Modellübergreifend', 'Kein Modell ist in allem das beste. Code-Umbauten, lange Recherchen und schnelle Klassifizierungen haben jeweils einen anderen Gewinner.'],
+      ['Daten bleiben beim Nutzer', `${browserOnlyCount} meiner Tools verarbeiten Dateien ausschließlich lokal im Browser. Was das Gerät nie verlässt, kann auch nicht abfließen.`],
+      ['Selbst gebaut, selbst betrieben', 'Statische Seiten, kaum laufende Kosten, keine Paywall. Ich betreibe, was ich baue — und lerne daraus.'],
+      ['Messbarer Nutzen', 'Am Ende zählt, ob Zeit oder Geld gespart wird. Alles andere ist Demo.'],
+    ],
+    stackTitle: 'Tech-Stack',
+    toolsTitle: 'Womit ich arbeite',
+    toolsIntro: 'Für meine Projekte kombiniere ich verschiedene KI-Modelle und Agenten, je nachdem, was die Aufgabe braucht.',
+    projects: 'Zu den Projekten',
+  },
+  en: {
+    title: 'About — S. Thomas Freimoser | Freimoser',
+    description: 'S. Thomas Freimoser — VP Data Analytics & Automation at Petleo, bootstrapped entrepreneur and AI engineer based in Munich, remote-first.',
+    label: 'About',
+    h1a: 'Who I am &',
+    h1b: 'what I do.',
+    lead: 'Bootstrapped entrepreneur and AI enthusiast. I am based in Munich and work remotely where artificial intelligence meets real productivity.',
+    spec: [
+      ['role', 'VP Data Analytics & Automation'],
+      ['at', 'Petleo'],
+      ['base', 'Munich · remote-first'],
+      ['projects', `${n} live`],
+    ],
+    bgTitle: 'Background',
+    bg: [
+      'As <strong>VP Data Analytics & Automation at Petleo</strong> I own the company\'s data strategy and automation pipelines — from architecture to day-to-day operations.',
+      `Alongside that I build and run projects of my own: <strong>${n} websites, apps and data projects</strong>, from guides with calculators and databases to viewers for medical data formats. No investors, no team, with AI as the lever.`,
+    ],
+    driveTitle: 'What drives me',
+    drive: [
+      'AI is not hype — it is the most productive tool since the internet. I am convinced that combining different models (Claude, GPT, Grok, Gemini, Kimi) with smart automation saves companies a great deal of time and money.',
+      'My projects are practical, results-driven and deliver real value.',
+    ],
+    howTitle: 'How I work',
+    how: [
+      ['Model-agnostic', 'No model is best at everything. Code refactors, long research and fast classification each have a different winner.'],
+      ['Data stays with the user', `${browserOnlyCount} of my tools process files only locally in the browser. What never leaves the device cannot leak.`],
+      ['Built and run by me', 'Static pages, hardly any running costs, no paywall. I run what I build — and learn from it.'],
+      ['Measurable value', 'What counts in the end is whether time or money is saved. Everything else is a demo.'],
+    ],
+    stackTitle: 'Tech stack',
+    toolsTitle: 'What I work with',
+    toolsIntro: 'For my projects I combine different AI models and agents, depending on what the task needs.',
+    projects: 'See the projects',
+  },
+}[lang];
+
+const pageUrl = new URL(path('about', lang), SITE).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${pageUrl}#profil`,
+  url: pageUrl,
+  name: copy.title,
+  inLanguage: l.inLanguage,
+  dateModified: buildDateIso,
+  isPartOf: { '@id': `${SITE}/#website` },
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${SITE}/#person`,
+    name: 'S. Thomas Freimoser',
+    jobTitle: 'VP Data Analytics & Automation',
+    worksFor: { '@type': 'Organization', name: 'Petleo' },
+    homeLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'München', addressCountry: 'DE' } },
+    knowsAbout: [...stack, 'LLM agents', 'Data engineering'],
+    sameAs: [SOCIAL.github, SOCIAL.linkedin, SOCIAL.x],
+  },
+};
+---
+
+<Layout lang={lang} page="about" title={copy.title} description={copy.description} ogType="profile" jsonLd={jsonLd}>
+
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow"><span class="idx">ST</span> {copy.label}</p>
+      <h1>{copy.h1a}<br /><span class="dim">{copy.h1b}</span></h1>
+      <p class="lead">{copy.lead}</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--s-9);">
+    <div class="container about-grid">
+      <div class="prose">
+        <h2>{copy.bgTitle}</h2>
+        {copy.bg.map((p) => <p set:html={p} />)}
+
+        <h2>{copy.driveTitle}</h2>
+        {copy.drive.map((p) => <p>{p}</p>)}
+
+        <h2>{copy.howTitle}</h2>
+        <ol class="principles">
+          {copy.how.map(([h, p], i) => (
+            <li><span class="num">0{i + 1}</span><div><h3>{h}</h3><p>{p}</p></div></li>
+          ))}
+        </ol>
+
+        <h2>{copy.stackTitle}</h2>
+        <ul class="tags">{stack.map((s) => <li class="tag">{s}</li>)}</ul>
+
+        <h2>{copy.toolsTitle}</h2>
+        <p>{copy.toolsIntro}</p>
+        <ul class="tags">{aiTools.map((s) => <li class="tag">{s}</li>)}</ul>
+
+        <p style="margin-top: var(--s-7);"><a href={path('projects', lang)} class="text-link">{copy.projects} →</a></p>
+      </div>
+
+      <aside class="about-aside">
+        <div class="portrait" aria-hidden="true"><span class="portrait-initials">ST</span></div>
+        <div style="display: grid; gap: var(--s-4);">
+          <div class="spec">
+            <div class="spec-bar"><i></i><i></i><i></i><span>whoami</span></div>
+            <dl>
+              {copy.spec.map(([k, v]) => <div class="spec-row"><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </div>
+          <a href={CALENDLY} target="_blank" rel="noopener" class="btn btn-primary" style="justify-content: center;">{l.book} <span class="arrow">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</Layout>

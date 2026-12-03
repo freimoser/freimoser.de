@@ -1,0 +1,284 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Faq from '../components/Faq.astro';
+import { featuredProjects, allProjects, groups, browserOnlyCount } from '../data/projects';
+import { faqMainEntity } from '../data/faq';
+import { buildDateIso } from '../data/build';
+import { type Lang, path, t, SITE, CALENDLY, SOCIAL } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = t(lang);
+const n = allProjects.length;
+
+const copy = {
+  de: {
+    title: 'S. Thomas Freimoser — AI Engineering & Automation, München',
+    description:
+      'S. Thomas Freimoser, VP Data Analytics & Automation bei Petleo. KI-gestützte Automatisierung, LLM-Agenten und Data Engineering — plus ' +
+      `${n} eigene Websites, Apps und Tools.`,
+    status: 'VP Data Analytics & Automation @ Petleo',
+    h1a: 'Ich baue <span class="nw">KI-Systeme</span>,',
+    h1b: 'die echte Arbeit abnehmen.',
+    lead:
+      'Von autonomen Agenten bis zu belastbaren Daten-Pipelines: Ich verbinde künstliche Intelligenz mit ' +
+      `sauberen Daten — im Job bei Petleo und in ${n} eigenen Projekten, die ich selbst baue und betreibe.`,
+    ctaProjects: 'Projekte ansehen',
+    spec: [
+      ['name', 'S. Thomas Freimoser'],
+      ['rolle', 'VP Data Analytics & Automation'],
+      ['basis', 'München · remote-first'],
+      ['fokus', 'LLM-Agenten · Data Engineering'],
+      ['stack', 'Python · TypeScript · SQL · Astro'],
+      ['projekte', `<span class="signal">●</span> ${n} live`],
+    ],
+    stats: [
+      [String(n), 'Live-Projekte'],
+      [String(browserOnlyCount), 'Tools ohne Upload'],
+      ['6', 'Medizinische Datenformate'],
+      ['5', 'KI-Modellfamilien im Einsatz'],
+    ],
+    focusLabel: 'Schwerpunkte',
+    focusTitle: 'Woran ich arbeite',
+    focusIntro: 'Drei Themen, die sich durch alles ziehen, was ich baue — im Job wie in den eigenen Projekten.',
+    focus: [
+      {
+        h: 'Data & Automation',
+        p: 'Bei Petleo verantworte ich Datenstrategie und Automatisierungs-Pipelines: von der Quelle über die Pipeline bis zu dem Bericht, auf den sich eine Entscheidung stützen lässt.',
+        tags: ['Analytics', 'Pipelines', 'Reporting'],
+      },
+      {
+        h: 'KI-Agenten & LLMs',
+        p: 'Modellübergreifend statt festgelegt: Claude, GPT, Gemini, Grok und Kimi, je nachdem, welches Modell eine Aufgabe am besten löst. Agenten übernehmen die wiederkehrenden Schritte.',
+        tags: ['Agenten', 'Multi-Model', 'OpenRouter'],
+      },
+      {
+        h: 'Privacy-first Tools',
+        p: `${browserOnlyCount} meiner Werkzeuge laufen komplett im Browser — ohne Konto, Server oder Upload. Besonders für sensible Formate aus Praxis und Klinik: GDT, LDT, HL7, FHIR, CDA, DICOM.`,
+        tags: ['Browser-only', 'Digital Health', 'DSGVO'],
+      },
+    ],
+    projLabel: 'Ausgewählte Projekte',
+    projTitle: 'Gebaut und selbst betrieben',
+    projIntro: `Eine Auswahl aus ${n} Websites, Apps und Datenprojekten in ${groups.length} Themenfeldern.`,
+    projAll: 'Alle Projekte',
+    aboutLabel: 'Über mich',
+    aboutTitle: 'Bootstrapped, pragmatisch, messbar.',
+    aboutText:
+      'Aus München, remote. Hauptberuflich bringe ich bei Petleo Daten und Automatisierung zusammen, ' +
+      'nebenbei baue ich Produkte ohne Investoren und ohne Overhead. Der rote Faden: KI so einsetzen, ' +
+      'dass am Ende messbar Zeit oder Geld gespart wird.',
+    aboutMore: 'Mehr über mich',
+    closingTitle: 'Lust auf Austausch?',
+    closingLead:
+      'Über KI-Projekte, Automatisierung oder Datenformate im Gesundheitswesen spreche ich gern. Ein kurzer Call ist der schnellste Weg.',
+  },
+  en: {
+    title: 'S. Thomas Freimoser — AI Engineering & Automation, Munich',
+    description:
+      'S. Thomas Freimoser, VP Data Analytics & Automation at Petleo. AI-driven automation, LLM agents and data engineering — plus ' +
+      `${n} websites, apps and tools of his own.`,
+    status: 'VP Data Analytics & Automation @ Petleo',
+    h1a: 'I build AI systems',
+    h1b: 'that take real work off your plate.',
+    lead:
+      'From autonomous agents to dependable data pipelines: I combine artificial intelligence with clean data — ' +
+      `in my day job at Petleo and in ${n} projects of my own that I build and run myself.`,
+    ctaProjects: 'See projects',
+    spec: [
+      ['name', 'S. Thomas Freimoser'],
+      ['role', 'VP Data Analytics & Automation'],
+      ['base', 'Munich · remote-first'],
+      ['focus', 'LLM agents · Data engineering'],
+      ['stack', 'Python · TypeScript · SQL · Astro'],
+      ['projects', `<span class="signal">●</span> ${n} live`],
+    ],
+    stats: [
+      [String(n), 'Live projects'],
+      [String(browserOnlyCount), 'Tools with no upload'],
+      ['6', 'Medical data formats'],
+      ['5', 'AI model families in use'],
+    ],
+    focusLabel: 'Focus',
+    focusTitle: 'What I work on',
+    focusIntro: 'Three themes that run through everything I build — at work and in my own projects.',
+    focus: [
+      {
+        h: 'Data & Automation',
+        p: 'At Petleo I own data strategy and automation pipelines: from the source through the pipeline to the report a decision can actually rest on.',
+        tags: ['Analytics', 'Pipelines', 'Reporting'],
+      },
+      {
+        h: 'AI agents & LLMs',
+        p: 'Model-agnostic rather than locked in: Claude, GPT, Gemini, Grok and Kimi, depending on which model solves a task best. Agents take over the recurring steps.',
+        tags: ['Agents', 'Multi-model', 'OpenRouter'],
+      },
+      {
+        h: 'Privacy-first tools',
+        p: `${browserOnlyCount} of my tools run entirely in the browser — no account, server or upload. Especially for sensitive healthcare formats: GDT, LDT, HL7, FHIR, CDA, DICOM.`,
+        tags: ['Browser-only', 'Digital health', 'GDPR'],
+      },
+    ],
+    projLabel: 'Selected projects',
+    projTitle: 'Built and run by me',
+    projIntro: `A selection from ${n} websites, apps and data projects across ${groups.length} areas.`,
+    projAll: 'All projects',
+    aboutLabel: 'About',
+    aboutTitle: 'Bootstrapped, pragmatic, measurable.',
+    aboutText:
+      'Based in Munich, working remotely. In my day job I bring data and automation together at Petleo; ' +
+      'on the side I build products without investors and without overhead. The common thread: using AI ' +
+      'so that time or money is measurably saved.',
+    aboutMore: 'More about me',
+    closingTitle: 'Up for a chat?',
+    closingLead:
+      'I am always happy to talk about AI projects, automation or healthcare data formats. A short call is the fastest way.',
+  },
+}[lang];
+
+const pageUrl = new URL(path('home', lang), SITE).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: 'Freimoser',
+      description: copy.description,
+      inLanguage: ['de-DE', 'en'],
+      publisher: { '@id': `${SITE}/#person` },
+    },
+    {
+      // Die Startseite IST die Seite, auf der die Fragen sichtbar stehen.
+      '@type': ['WebPage', 'FAQPage'],
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: copy.title,
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@id': `${SITE}/#person` },
+      inLanguage: l.inLanguage,
+      dateModified: buildDateIso,
+      mainEntity: faqMainEntity(lang),
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE}/#person`,
+      name: 'S. Thomas Freimoser',
+      url: `${SITE}/`,
+      image: `${SITE}/og-image.png`,
+      mainEntityOfPage: { '@id': `${new URL(path('about', lang), SITE).href}#profil` },
+      jobTitle: 'VP Data Analytics & Automation',
+      worksFor: { '@type': 'Organization', name: 'Petleo' },
+      address: { '@type': 'PostalAddress', addressLocality: 'München', addressCountry: 'DE' },
+      knowsAbout: [
+        'AI automation',
+        'Data engineering',
+        'LLM agents',
+        'Data analytics',
+        'HL7',
+        'FHIR',
+        'DICOM',
+      ],
+      sameAs: [SOCIAL.github, SOCIAL.linkedin, SOCIAL.x],
+    },
+  ],
+};
+---
+
+<Layout lang={lang} page="home" title={copy.title} description={copy.description} jsonLd={jsonLd}>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="status reveal">{copy.status}</p>
+        <h1 class="reveal reveal-2"><Fragment set:html={copy.h1a} /><br /><span class="muted">{copy.h1b}</span></h1>
+        <p class="lead reveal reveal-3">{copy.lead}</p>
+        <div class="btn-row reveal reveal-4">
+          <a href={path('projects', lang)} class="btn btn-primary">{copy.ctaProjects} <span class="arrow">→</span></a>
+          <a href={CALENDLY} target="_blank" rel="noopener" class="btn btn-ghost">{l.book}</a>
+        </div>
+      </div>
+      <div class="spec reveal reveal-3" aria-label="Profil">
+        <div class="spec-bar"><i></i><i></i><i></i><span>~/freimoser</span></div>
+        <dl>
+          {copy.spec.map(([k, v]) => (
+            <div class="spec-row"><dt>{k}</dt><dd set:html={v} /></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats">
+      {copy.stats.map(([num, label]) => (
+        <div class="stat"><strong>{num}</strong><span>{label}</span></div>
+      ))}
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="idx">01</span> {copy.focusLabel}</p>
+        <h2>{copy.focusTitle}</h2>
+        <p>{copy.focusIntro}</p>
+      </div>
+      <div class="focus-grid">
+        {copy.focus.map((f, i) => (
+          <div class="focus">
+            <span class="num">0{i + 1}</span>
+            <h3>{f.h}</h3>
+            <p>{f.p}</p>
+            <ul>{f.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head-split">
+        <div class="section-head">
+          <p class="eyebrow"><span class="idx">02</span> {copy.projLabel}</p>
+          <h2>{copy.projTitle}</h2>
+          <p>{copy.projIntro}</p>
+        </div>
+        <a href={path('projects', lang)} class="btn btn-ghost">{copy.projAll} ({n}) <span class="arrow">→</span></a>
+      </div>
+      <div class="pf-grid">
+        {featuredProjects.map((p) => <ProjectCard project={p} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container hero-grid" style="align-items: center;">
+      <div>
+        <p class="eyebrow"><span class="idx">03</span> {copy.aboutLabel}</p>
+        <h2 style="margin-bottom: var(--s-5);">{copy.aboutTitle}</h2>
+        <p class="lead" style="margin-bottom: var(--s-6);">{copy.aboutText}</p>
+        <a href={path('about', lang)} class="text-link">{copy.aboutMore} →</a>
+      </div>
+      <div class="portrait" aria-hidden="true"><span class="portrait-initials">ST</span></div>
+    </div>
+  </section>
+
+  <Faq lang={lang} index="04" />
+
+  <section class="closing">
+    <div class="container">
+      <p class="eyebrow"><span class="idx">05</span> {l.nav.contact}</p>
+      <h2>{copy.closingTitle}</h2>
+      <p class="lead">{copy.closingLead}</p>
+      <div class="btn-row">
+        <a href={CALENDLY} target="_blank" rel="noopener" class="btn btn-primary">{l.book} <span class="arrow">→</span></a>
+        <a href={SOCIAL.linkedin} target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
