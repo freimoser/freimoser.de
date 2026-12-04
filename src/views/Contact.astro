@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { type Lang, path, t, CALENDLY, SOCIAL, SITE } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = t(lang);
+
+const copy = {
+  de: {
+    title: 'Kontakt — S. Thomas Freimoser | Freimoser',
+    description: 'Kontakt zu S. Thomas Freimoser: 30-Minuten-Gespräch über Calendly buchen oder über LinkedIn, X und GitHub schreiben.',
+    label: 'Kontakt',
+    h1a: 'Lass uns',
+    h1b: 'reden.',
+    lead: 'Über KI-Projekte, Automatisierung und Datenformate im Gesundheitswesen tausche ich mich besonders gern aus.',
+    ctaTitle: '30 Minuten, per Video',
+    ctaText: 'Der schnellste Weg: Such dir direkt einen freien Termin aus. Ein Satz zum Thema hilft mir bei der Vorbereitung.',
+    meta: ['Google Meet', '30 min', 'DE / EN'],
+    elsewhere: 'Schriftlich',
+    elsewhereIntro: 'Auf LinkedIn und X antworte ich in der Regel innerhalb von 24 Stunden.',
+    links: [
+      ['LinkedIn', 'linkedin.com/in/thomas-freimoser', 'Für berufliche Anfragen und Kooperationen', SOCIAL.linkedin],
+      ['X / Twitter', '@freimoser', 'Kurze Fragen und Austausch', SOCIAL.x],
+      ['GitHub', 'github.com/freimoser', 'Code und offene Projekte', SOCIAL.github],
+    ],
+    mail: 'E-Mail',
+    mailNote: 'Die E-Mail-Adresse steht im',
+  },
+  en: {
+    title: 'Contact — S. Thomas Freimoser | Freimoser',
+    description: 'Get in touch with S. Thomas Freimoser: book a 30-minute call via Calendly or write via LinkedIn, X and GitHub.',
+    label: 'Contact',
+    h1a: 'Let\'s',
+    h1b: 'talk.',
+    lead: 'I especially enjoy exchanges about AI projects, automation and healthcare data formats.',
+    ctaTitle: '30 minutes, on video',
+    ctaText: 'The fastest way: pick a free slot directly. A sentence about the topic helps me prepare.',
+    meta: ['Google Meet', '30 min', 'EN / DE'],
+    elsewhere: 'In writing',
+    elsewhereIntro: 'On LinkedIn and X I usually reply within 24 hours.',
+    links: [
+      ['LinkedIn', 'linkedin.com/in/thomas-freimoser', 'For professional enquiries and collaborations', SOCIAL.linkedin],
+      ['X / Twitter', '@freimoser', 'Quick questions and exchange', SOCIAL.x],
+      ['GitHub', 'github.com/freimoser', 'Code and open projects', SOCIAL.github],
+    ],
+    mail: 'Email',
+    mailNote: 'My email address is in the',
+  },
+}[lang];
+
+const pageUrl = new URL(path('contact', lang), SITE).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  '@id': `${pageUrl}#page`,
+  url: pageUrl,
+  name: copy.title,
+  inLanguage: l.inLanguage,
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: { '@id': `${SITE}/#person` },
+};
+---
+
+<Layout lang={lang} page="contact" title={copy.title} description={copy.description} jsonLd={jsonLd}>
+
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow"><span class="idx">@</span> {copy.label}</p>
+      <h1>{copy.h1a} <span class="dim">{copy.h1b}</span></h1>
+      <p class="lead">{copy.lead}</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--s-8);">
+    <div class="container">
+      <div class="cta-card">
+        <div>
+          <h2>{copy.ctaTitle}</h2>
+          <p>{copy.ctaText}</p>
+          <div class="cta-meta">{copy.meta.map((m) => <span>— {m}</span>)}</div>
+        </div>
+        <a href={CALENDLY} target="_blank" rel="noopener" class="btn btn-primary">{l.book} <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--s-9);">
+    <div class="container">
+      <div class="section-head">
+        <h2>{copy.elsewhere}</h2>
+        <p>{copy.elsewhereIntro}</p>
+      </div>
+      <ul class="link-list">
+        {copy.links.map(([k, v, note, href]) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener me">
+              <span class="k">{k}</span>
+              <span class="v">{v}<span class="note">{note}</span></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href={path('impressum', lang)}>
+            <span class="k">{copy.mail}</span>
+            <span class="v">{copy.mailNote} {l.impressum}</span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</Layout>

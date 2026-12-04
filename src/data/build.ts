@@ -28,3 +28,11 @@ export const buildDateDe = new Intl.DateTimeFormat('de-DE', {
 
 /** Jahreszahl für den Copyright-Hinweis. */
 export const buildYear = Number(buildDateAttr.slice(0, 4));
+
+/** Englisch ausgeschrieben, etwa „9 November 2026". */
+export const buildDateEn = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(BUILD);

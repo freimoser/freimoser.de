@@ -2,17 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Datenschutz — Freimoser" description="Datenschutzerklärung für freimoser.de">
+<Layout lang="de" page="datenschutz" title="Datenschutz — Freimoser" description="Datenschutzerklärung für freimoser.de">
 
-  <section class="page-header">
+  <section class="page-head">
     <div class="container">
-      <p class="pretitle">Legal</p>
+      <p class="eyebrow"><span class="idx">§</span> Rechtliches</p>
       <h1>Datenschutzerklärung</h1>
     </div>
   </section>
 
-  <section class="section" style="padding-top: 0;">
-    <div class="container legal-content">
+  <section>
+    <div class="container legal">
       <h2>1. Datenschutz auf einen Blick</h2>
       <p>
         <strong>Allgemeine Hinweise</strong><br />
@@ -41,8 +41,17 @@ import Layout from '../layouts/Layout.astro';
 
       <h2>3. Hosting</h2>
       <p>
-        Diese Website wird bei <strong>GitHub Pages</strong> und/oder <strong>all-inkl.com</strong>
-        gehostet. Die Serverstandorte befinden sich in Deutschland bzw. der EU.
+        Diese Website wird bei <strong>GitHub Pages</strong> gehostet, einem Dienst der GitHub, Inc.,
+        88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seiten verarbeitet
+        GitHub technisch notwendige Zugriffsdaten, insbesondere Ihre IP-Adresse, um die Website
+        auszuliefern und vor Missbrauch zu schützen. Dabei können Daten in die USA übertragen werden.
+      </p>
+      <p>
+        Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen
+        Bereitstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). Für Übermittlungen in die USA stützt
+        sich GitHub auf den EU-US Data Privacy Framework bzw. auf Standardvertragsklauseln. Details
+        finden Sie in der
+        <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.
       </p>
 
       <h2>4. Ihre Rechte</h2>
@@ -52,16 +61,25 @@ import Layout from '../layouts/Layout.astro';
         Sie haben außerdem ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten.
       </p>
 
-      <h2>5. Externe Links</h2>
+      <h2>5. Schriftarten</h2>
       <p>
-        Diese Website enthält Links zu externen Webseiten (GitHub, LinkedIn, X/Twitter).
-        Für die Datenschutzpraktiken dieser Drittanbieter übernehmen wir keine Verantwortung.
-        Bitte informieren Sie sich direkt auf den jeweiligen Plattformen über deren
+        Die auf dieser Website verwendeten Schriftarten (Geist und Geist Mono) werden lokal von
+        diesem Server ausgeliefert. Beim Seitenaufruf wird keine Verbindung zu Servern Dritter wie
+        Google Fonts aufgebaut.
+      </p>
+
+      <h2>6. Externe Links und Terminbuchung</h2>
+      <p>
+        Diese Website enthält Links zu externen Webseiten (GitHub, LinkedIn, X/Twitter sowie die
+        einzelnen Projektseiten). Für die Terminbuchung wird auf <strong>Calendly</strong> verlinkt;
+        Calendly ist nicht in diese Website eingebettet, Daten werden erst übertragen, wenn Sie den
+        Link aktiv öffnen. Für die Datenschutzpraktiken dieser Drittanbieter übernehmen wir keine
+        Verantwortung. Bitte informieren Sie sich direkt auf den jeweiligen Plattformen über deren
         Datenschutzbestimmungen.
       </p>
 
-      <p style="margin-top: var(--space-xl); color: var(--text-muted); font-size: 0.85rem;">
-        Stand: August 2026
+      <p class="stand">
+        Stand: Dezember 2026
       </p>
     </div>
   </section>

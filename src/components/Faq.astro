@@ -1,21 +1,26 @@
 ---
 import { faqItems } from '../data/faq';
+import { type Lang, asset } from '../i18n';
 
-const base = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
+interface Props { lang: Lang; index?: string }
+const { lang, index = '04' } = Astro.props;
+const items = faqItems(lang);
+const copy = {
+  de: { label: 'FAQ', title: 'Häufige Fragen', intro: 'Was mich am häufigsten gefragt wird — zu meiner Arbeit, den Projekten und den Werkzeugen.' },
+  en: { label: 'FAQ', title: 'Frequently asked', intro: 'What people ask me most often — about my work, the projects and the tools.' },
+}[lang];
 ---
 
 <section class="section" id="faq">
-  <div class="container">
-    <div class="section-header">
-      <p class="label">FAQ</p>
-      <h2>Häufige Fragen</h2>
-      <p>Was mich am häufigsten gefragt wird — zu meiner Arbeit, den Projekten und den Werkzeugen.</p>
+  <div class="container faq-grid">
+    <div class="section-head">
+      <p class="eyebrow"><span class="idx">{index}</span> {copy.label}</p>
+      <h2>{copy.title}</h2>
+      <p>{copy.intro}</p>
     </div>
 
     <div class="faq-list">
-      {faqItems.map((item, i) => (
+      {items.map((item, i) => (
         <details class="faq-item" open={i === 0}>
           <summary>
             <h3>{item.q}</h3>
@@ -23,9 +28,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           </summary>
           <div class="faq-answer">
             <p>{item.a}</p>
-            {item.link && (
-              <a class="faq-link" href={`${base}${item.link.href}`}>{item.link.label} →</a>
-            )}
+            {item.link && <a class="text-link" href={asset(item.link.href)}>{item.link.label} →</a>}
           </div>
         </details>
       ))}
