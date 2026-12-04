@@ -135,8 +135,7 @@ const updated = lang === 'de' ? buildDateDe : buildDateEn;
       <div class="footer-bottom">
         <span>&copy; {buildYear} S. Thomas Freimoser · {l.updated}: <time datetime={buildDateAttr}>{updated}</time></span>
         <span>
-          <a href={path('impressum', lang)}>{l.impressum}</a> ·
-          <a href={path('datenschutz', lang)}>{l.datenschutz}</a>
+          <a href={path('impressum', lang)}>{l.impressum}</a>{' · '}<a href={path('datenschutz', lang)}>{l.datenschutz}</a>
         </span>
       </div>
     </div>

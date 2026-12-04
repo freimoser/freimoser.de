@@ -60,7 +60,7 @@ export const GET: APIRoute = () => {
     '',
     '## Optional',
     '',
-    zeile('Impressum', `${SITE}/impressum/`, 'Anbieterkennzeichnung nach § 5 TMG.'),
+    zeile('Impressum', `${SITE}/impressum/`, 'Anbieterkennzeichnung nach § 5 DDG.'),
     zeile('Datenschutz', `${SITE}/datenschutz/`, 'Datenschutzerklärung der Website.'),
     '',
   );
