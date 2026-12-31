@@ -1,0 +1,303 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Faq from '../components/Faq.astro';
+import { featuredProjects, allProjects, groups, browserOnlyCount } from '../data/projects';
+import { faqMainEntity } from '../data/faq';
+import { buildDateIso } from '../data/build';
+import { yearsInHealthIt } from '../data/career';
+import { type Lang, path, t, SITE, CALENDLY, SOCIAL } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = t(lang);
+const n = allProjects.length;
+
+const copy = {
+  de: {
+    title: 'S. Thomas Freimoser — COO, Digital Health & KI-Automatisierung, München',
+    description:
+      'S. Thomas Freimoser, Interim COO bei Petleo und Co-Founder der Flexchange-Medical GmbH. Digital Health, SaaS-Operations und KI-Automatisierung — plus ' +
+      `${n} eigene Websites, Apps und Tools.`,
+    status: 'Interim COO @ Petleo<span class="status-extra"> · Co-Founder @ Flexchange-Medical</span>',
+    h1a: 'Ich skaliere Unternehmen',
+    h1b: 'mit KI statt mit Overhead.',
+    lead:
+      `${yearsInHealthIt} Jahre Healthcare-IT, zwei Unternehmen mit aufgebaut, ${n} eigene Projekte: ` +
+      'Ich verbinde operative Verantwortung mit KI und sauberen Daten, damit Unternehmen wachsen, ohne dass der Overhead mitwächst.',
+    ctaProjects: 'Projekte ansehen',
+    spec: [
+      ['name', 'S. Thomas Freimoser'],
+      ['rolle', 'Interim COO · Petleo'],
+      ['firma', 'Co-Founder · Flexchange-Medical'],
+      ['basis', 'München · remote-first'],
+      ['fokus', 'Operations · KI · Interoperabilität'],
+      ['stack', 'Python · TypeScript · SQL · Astro'],
+      ['projekte', `<span class="signal">●</span> ${n} live`],
+    ],
+    stats: [
+      [String(yearsInHealthIt), 'Jahre Healthcare-IT'],
+      ['2.000+', 'Arztpraxen angebunden'],
+      ['~30', 'Mitarbeitende skaliert'],
+      [String(n), 'Eigene Live-Projekte'],
+    ],
+    focusLabel: 'Schwerpunkte',
+    focusTitle: 'Woran ich arbeite',
+    focusIntro: 'Drei Themen, die sich durch meine Arbeit ziehen — als COO, als Gründer und in den eigenen Projekten.',
+    focus: [
+      {
+        h: 'Operations & Skalierung',
+        p: 'Als COO bei Petleo habe ich Customer Success, Support, Finanzen und HR aufgebaut und das Unternehmen auf rund 30 Mitarbeitende skaliert, mit KPI-Reporting und Automatisierung statt immer mehr Köpfen.',
+        tags: ['COO', 'SaaS', 'KPI-Reporting'],
+      },
+      {
+        h: 'KI-Agenten & LLMs',
+        p: 'Modellübergreifend statt festgelegt: Claude, GPT, Gemini, Grok und Kimi, je nachdem, welches Modell eine Aufgabe am besten löst. Agenten übernehmen die wiederkehrenden Schritte.',
+        tags: ['Agenten', 'Multi-Model', 'OpenRouter'],
+      },
+      {
+        h: 'Digital Health & Interoperabilität',
+        p: `Mit Flexchange-Medical verbinde ich Praxissoftware, Labore und Digital-Health-Apps, im Einsatz in über 2.000 Arztpraxen. ${browserOnlyCount} meiner eigenen Tools laufen komplett im Browser, auch für GDT, LDT, HL7, FHIR und DICOM.`,
+        tags: ['Browser-only', 'Digital Health', 'DSGVO'],
+      },
+    ],
+    projLabel: 'Ausgewählte Projekte',
+    projTitle: 'Gebaut und selbst betrieben',
+    projIntro: `Eine Auswahl aus ${n} Websites, Apps und Datenprojekten in ${groups.length} Themenfeldern.`,
+    projAll: 'Alle Projekte',
+    aboutLabel: 'Über mich',
+    aboutTitle: 'Vom Praxis-Techniker zum COO.',
+    aboutText:
+      'Angefangen habe ich 2010 als EDV-Techniker für Arztpraxen. Heute führe ich als Interim COO den Betrieb von Petleo ' +
+      'und habe mit Flexchange-Medical ein profitables Health-Tech-Unternehmen ohne Risikokapital aufgebaut. ' +
+      'Der rote Faden: KI so einsetzen, dass am Ende messbar Zeit oder Geld gespart wird.',
+    aboutMore: 'Mehr über mich',
+    closingTitle: 'Lust auf Austausch?',
+    closingLead:
+      'Über das Skalieren von Betrieb und Teams, KI-Automatisierung oder Interoperabilität im Gesundheitswesen spreche ich gern. Ein kurzer Call ist der schnellste Weg.',
+  },
+  en: {
+    title: 'S. Thomas Freimoser — COO, Digital Health & AI Automation, Munich',
+    description:
+      'S. Thomas Freimoser, Interim COO at Petleo and co-founder of Flexchange-Medical GmbH. Digital health, SaaS operations and AI automation — plus ' +
+      `${n} websites, apps and tools of his own.`,
+    status: 'Interim COO @ Petleo<span class="status-extra"> · Co-founder @ Flexchange-Medical</span>',
+    h1a: 'I scale companies',
+    h1b: 'with AI instead of overhead.',
+    lead:
+      `${yearsInHealthIt} years in healthcare IT, two companies helped build, ${n} projects of my own: ` +
+      'I combine operational responsibility with AI and clean data, so companies can grow without their overhead growing too.',
+    ctaProjects: 'See projects',
+    spec: [
+      ['name', 'S. Thomas Freimoser'],
+      ['role', 'Interim COO · Petleo'],
+      ['company', 'Co-founder · Flexchange-Medical'],
+      ['base', 'Munich · remote-first'],
+      ['focus', 'Operations · AI · Interoperability'],
+      ['stack', 'Python · TypeScript · SQL · Astro'],
+      ['projects', `<span class="signal">●</span> ${n} live`],
+    ],
+    stats: [
+      [String(yearsInHealthIt), 'Years in healthcare IT'],
+      ['2,000+', 'Medical practices connected'],
+      ['~30', 'People scaled to'],
+      [String(n), 'Own live projects'],
+    ],
+    focusLabel: 'Focus',
+    focusTitle: 'What I work on',
+    focusIntro: 'Three themes that run through my work — as a COO, as a founder and in my own projects.',
+    focus: [
+      {
+        h: 'Operations & scaling',
+        p: 'As COO at Petleo I built customer success, support, finance and HR and scaled the company to around 30 people, with KPI reporting and automation instead of ever more headcount.',
+        tags: ['COO', 'SaaS', 'KPI reporting'],
+      },
+      {
+        h: 'AI agents & LLMs',
+        p: 'Model-agnostic rather than locked in: Claude, GPT, Gemini, Grok and Kimi, depending on which model solves a task best. Agents take over the recurring steps.',
+        tags: ['Agents', 'Multi-model', 'OpenRouter'],
+      },
+      {
+        h: 'Digital health & interoperability',
+        p: `With Flexchange-Medical I connect practice software, laboratories and digital health apps, in use at more than 2,000 medical practices. ${browserOnlyCount} of my own tools run entirely in the browser, including for GDT, LDT, HL7, FHIR and DICOM.`,
+        tags: ['Browser-only', 'Digital health', 'GDPR'],
+      },
+    ],
+    projLabel: 'Selected projects',
+    projTitle: 'Built and run by me',
+    projIntro: `A selection from ${n} websites, apps and data projects across ${groups.length} areas.`,
+    projAll: 'All projects',
+    aboutLabel: 'About',
+    aboutTitle: 'From practice technician to COO.',
+    aboutText:
+      'I started in 2010 as an IT technician for medical practices. Today I run operations at Petleo as Interim COO ' +
+      'and have built Flexchange-Medical into a profitable health tech company without venture capital. ' +
+      'The common thread: using AI so that time or money is measurably saved.',
+    aboutMore: 'More about me',
+    closingTitle: 'Up for a chat?',
+    closingLead:
+      'I am always happy to talk about scaling operations and teams, AI automation or healthcare interoperability. A short call is the fastest way.',
+  },
+}[lang];
+
+const pageUrl = new URL(path('home', lang), SITE).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: 'Freimoser',
+      description: copy.description,
+      inLanguage: ['de-DE', 'en'],
+      publisher: { '@id': `${SITE}/#person` },
+    },
+    {
+      // Die Startseite IST die Seite, auf der die Fragen sichtbar stehen.
+      '@type': ['WebPage', 'FAQPage'],
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: copy.title,
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@id': `${SITE}/#person` },
+      inLanguage: l.inLanguage,
+      dateModified: buildDateIso,
+      mainEntity: faqMainEntity(lang),
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE}/#person`,
+      name: 'S. Thomas Freimoser',
+      url: `${SITE}/`,
+      image: `${SITE}/og-image.png`,
+      mainEntityOfPage: { '@id': `${new URL(path('about', lang), SITE).href}#profil` },
+      jobTitle: ['Interim Chief Operating Officer', 'Co-Founder & Managing Director'],
+      worksFor: [
+        { '@type': 'Organization', name: 'Petleo' },
+        { '@id': `${SITE}/#flexchange-medical` },
+      ],
+      address: { '@type': 'PostalAddress', addressLocality: 'München', addressCountry: 'DE' },
+      knowsAbout: [
+        'Digital health',
+        'Healthcare interoperability',
+        'SaaS operations',
+        'AI automation',
+        'LLM agents',
+        'Data analytics',
+        'HL7',
+        'FHIR',
+        'DICOM',
+      ],
+      sameAs: [SOCIAL.github, SOCIAL.linkedin, SOCIAL.x],
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE}/#flexchange-medical`,
+      name: 'Flexchange-Medical GmbH',
+      foundingDate: '2019',
+      founder: { '@id': `${SITE}/#person` },
+      description:
+        lang === 'de'
+          ? 'Interoperabilitäts-Infrastruktur für Digital-Health-Anwendungen, Labore und Praxissoftware.'
+          : 'Interoperability infrastructure for digital health apps, laboratories and practice software.',
+    },
+  ],
+};
+---
+
+<Layout lang={lang} page="home" title={copy.title} description={copy.description} jsonLd={jsonLd}>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="status reveal" set:html={copy.status} />
+        <h1 class="reveal reveal-2"><Fragment set:html={copy.h1a} /><br /><span class="muted">{copy.h1b}</span></h1>
+        <p class="lead reveal reveal-3">{copy.lead}</p>
+        <div class="btn-row reveal reveal-4">
+          <a href={path('projects', lang)} class="btn btn-primary">{copy.ctaProjects} <span class="arrow">→</span></a>
+          <a href={CALENDLY} target="_blank" rel="noopener" class="btn btn-ghost">{l.book}</a>
+        </div>
+      </div>
+      <div class="spec reveal reveal-3" aria-label="Profil">
+        <div class="spec-bar"><i></i><i></i><i></i><span>~/freimoser</span></div>
+        <dl>
+          {copy.spec.map(([k, v]) => (
+            <div class="spec-row"><dt>{k}</dt><dd set:html={v} /></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats">
+      {copy.stats.map(([num, label]) => (
+        <div class="stat"><strong>{num}</strong><span>{label}</span></div>
+      ))}
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="idx">01</span> {copy.focusLabel}</p>
+        <h2>{copy.focusTitle}</h2>
+        <p>{copy.focusIntro}</p>
+      </div>
+      <div class="focus-grid">
+        {copy.focus.map((f, i) => (
+          <div class="focus">
+            <span class="num">0{i + 1}</span>
+            <h3>{f.h}</h3>
+            <p>{f.p}</p>
+            <ul>{f.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head-split">
+        <div class="section-head">
+          <p class="eyebrow"><span class="idx">02</span> {copy.projLabel}</p>
+          <h2>{copy.projTitle}</h2>
+          <p>{copy.projIntro}</p>
+        </div>
+        <a href={path('projects', lang)} class="btn btn-ghost">{copy.projAll} ({n}) <span class="arrow">→</span></a>
+      </div>
+      <div class="pf-grid">
+        {featuredProjects.map((p) => <ProjectCard project={p} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container hero-grid" style="align-items: center;">
+      <div>
+        <p class="eyebrow"><span class="idx">03</span> {copy.aboutLabel}</p>
+        <h2 style="margin-bottom: var(--s-5);">{copy.aboutTitle}</h2>
+        <p class="lead" style="margin-bottom: var(--s-6);">{copy.aboutText}</p>
+        <a href={path('about', lang)} class="text-link">{copy.aboutMore} →</a>
+      </div>
+      <div class="portrait" aria-hidden="true"><span class="portrait-initials">ST</span></div>
+    </div>
+  </section>
+
+  <Faq lang={lang} index="04" />
+
+  <section class="closing">
+    <div class="container">
+      <p class="eyebrow"><span class="idx">05</span> {l.nav.contact}</p>
+      <h2>{copy.closingTitle}</h2>
+      <p class="lead">{copy.closingLead}</p>
+      <div class="btn-row">
+        <a href={CALENDLY} target="_blank" rel="noopener" class="btn btn-primary">{l.book} <span class="arrow">→</span></a>
+        <a href={SOCIAL.linkedin} target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>

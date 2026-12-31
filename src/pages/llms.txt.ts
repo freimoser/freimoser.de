@@ -13,7 +13,11 @@ const seiten = [
   ['Startseite', '/', 'Überblick über Schwerpunkte und die wichtigsten Projekte.'],
   ['Projekte', '/projekte/', 'Alle Projekte nach Themen sortiert, jeweils mit Beschreibung und Link.'],
   ['Über mich', '/ueber-mich/', 'Hintergrund, beruflicher Schwerpunkt, Tech-Stack und eingesetzte KI-Werkzeuge.'],
-  ['Kontakt', '/kontakt/', 'Kontaktwege und Profile.'],
+  ['Kontakt', '/kontakt/', 'Kontaktwege, Terminbuchung über Calendly und Profile.'],
+  ['English: Home', '/en/', 'English version of the home page, including the FAQ.'],
+  ['English: Projects', '/en/projects/', 'All projects with English descriptions.'],
+  ['English: About', '/en/about/', 'Background, focus areas and tools, in English.'],
+  ['English: Contact', '/en/contact/', 'Contact options and call booking, in English.'],
 ];
 
 const zeile = (titel: string, url: string, text: string) => `- [${titel}](${url}): ${text}`;
@@ -24,13 +28,20 @@ export const GET: APIRoute = () => {
   const teile: string[] = [
     '# S. Thomas Freimoser',
     '',
-    '> AI Engineering & Automation aus München. VP Data Analytics & Automation bei Petleo ' +
-      `und Betreiber von ${anzahl} eigenen Websites, Apps und Datenprojekten.`,
+    '> Operator und Gründer aus München, Digital Health & SaaS. Interim COO bei Petleo, ' +
+      'Co-Founder und Geschäftsführer der Flexchange-Medical GmbH (Interoperabilität für ' +
+      `Praxissoftware, Labore und Digital-Health-Apps) und Betreiber von ${anzahl} eigenen ` +
+      'Websites, Apps und Datenprojekten.',
     '',
-    'Schwerpunkte sind KI-gestützte Automatisierung, Data Engineering, LLM-Agenten sowie ' +
+    'Werdegang: seit 2010 in Healthcare-IT (P&L EDV Systeme, SC Service Concept, MicroNova), ' +
+      '2019–2021 TeleClinic (Abrechnung & technischer Betrieb), seit 2019 Flexchange-Medical, ' +
+      'seit 2021 Petleo (Chief Customer Officer, COO, VP Data Analytics & Automation, seit ' +
+      '10/2025 Interim COO und Advisory Board).',
+    '',
+    'Schwerpunkte sind Skalierung von Betrieb und Teams, KI-gestützte Automatisierung, LLM-Agenten sowie ' +
       'Praxis-IT und Datenformate im Gesundheits- und Veterinärbereich (GDT, LDT/BDT, HL7 v2, ' +
       'FHIR, CDA, DICOM). Ein Großteil der Werkzeuge läuft vollständig im Browser: ohne Konto, ' +
-      'ohne Server und ohne Datei-Upload. Inhaltssprache ist Deutsch.',
+      'ohne Server und ohne Datei-Upload. Die Website ist zweisprachig: Deutsch unter /, Englisch unter /en/.',
     '',
     '## Website',
     '',
@@ -48,7 +59,7 @@ export const GET: APIRoute = () => {
   // Startseite. Als Liste formatiert, damit die Struktur der llms.txt-Konvention
   // (H2 + Liste) erhalten bleibt.
   teile.push('', '## Häufige Fragen', '');
-  for (const f of faqItems) {
+  for (const f of faqItems('de')) {
     teile.push(`- **${f.q}** ${f.a}`);
   }
 
@@ -56,7 +67,7 @@ export const GET: APIRoute = () => {
     '',
     '## Optional',
     '',
-    zeile('Impressum', `${SITE}/impressum/`, 'Anbieterkennzeichnung nach § 5 TMG.'),
+    zeile('Impressum', `${SITE}/impressum/`, 'Anbieterkennzeichnung nach § 5 DDG.'),
     zeile('Datenschutz', `${SITE}/datenschutz/`, 'Datenschutzerklärung der Website.'),
     '',
   );
