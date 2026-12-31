@@ -28,10 +28,17 @@ export const GET: APIRoute = () => {
   const teile: string[] = [
     '# S. Thomas Freimoser',
     '',
-    '> AI Engineering & Automation aus München. VP Data Analytics & Automation bei Petleo ' +
-      `und Betreiber von ${anzahl} eigenen Websites, Apps und Datenprojekten.`,
+    '> Operator und Gründer aus München, Digital Health & SaaS. Interim COO bei Petleo, ' +
+      'Co-Founder und Geschäftsführer der Flexchange-Medical GmbH (Interoperabilität für ' +
+      `Praxissoftware, Labore und Digital-Health-Apps) und Betreiber von ${anzahl} eigenen ` +
+      'Websites, Apps und Datenprojekten.',
     '',
-    'Schwerpunkte sind KI-gestützte Automatisierung, Data Engineering, LLM-Agenten sowie ' +
+    'Werdegang: seit 2010 in Healthcare-IT (P&L EDV Systeme, SC Service Concept, MicroNova), ' +
+      '2019–2021 TeleClinic (Abrechnung & technischer Betrieb), seit 2019 Flexchange-Medical, ' +
+      'seit 2021 Petleo (Chief Customer Officer, COO, VP Data Analytics & Automation, seit ' +
+      '10/2025 Interim COO und Advisory Board).',
+    '',
+    'Schwerpunkte sind Skalierung von Betrieb und Teams, KI-gestützte Automatisierung, LLM-Agenten sowie ' +
       'Praxis-IT und Datenformate im Gesundheits- und Veterinärbereich (GDT, LDT/BDT, HL7 v2, ' +
       'FHIR, CDA, DICOM). Ein Großteil der Werkzeuge läuft vollständig im Browser: ohne Konto, ' +
       'ohne Server und ohne Datei-Upload. Die Website ist zweisprachig: Deutsch unter /, Englisch unter /en/.',

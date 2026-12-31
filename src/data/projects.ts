@@ -25,8 +25,8 @@ export const groups: ProjectGroup[] = [
     id: 'tiermedizin',
     title: 'Tiermedizin & Digital Health',
     titleEn: 'Veterinary & Digital Health',
-    intro: 'Daten und Werkzeuge für die Branche, in der ich beruflich zu Hause bin.',
-    introEn: 'Data and tools for the industry I work in.',
+    intro: 'Daten und Werkzeuge für die Tiermedizin, die Branche, in der ich als COO von Petleo zu Hause bin.',
+    introEn: 'Data and tools for veterinary medicine, the industry I work in as COO of Petleo.',
     projects: [
       {
         name: 'Tiermedizin in Zahlen',
@@ -123,8 +123,8 @@ export const groups: ProjectGroup[] = [
     id: 'apps',
     title: 'Apps & Tools',
     titleEn: 'Apps & Tools',
-    intro: 'Kleine Anwendungen, die ein konkretes Problem lösen, meist ohne Konto und ohne Server.',
-    introEn: 'Small applications that solve one concrete problem, mostly without account or server.',
+    intro: 'Kleine Anwendungen, die ein konkretes Problem lösen, meist ohne Konto und ohne Server. Die Viewer für medizinische Datenformate liegen nah an meiner Arbeit zu Interoperabilität bei Flexchange-Medical.',
+    introEn: 'Small applications that solve one concrete problem, mostly without account or server. The viewers for medical data formats sit close to my interoperability work at Flexchange-Medical.',
     projects: [
       {
         name: 'Konfliktlotse',

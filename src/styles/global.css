@@ -468,6 +468,7 @@ p { text-wrap: pretty; }
   margin-bottom: var(--s-6);
   background: rgba(255, 255, 255, 0.02);
 }
+@media (max-width: 520px) { .status-extra { display: none; } }
 .status::before {
   content: '';
   width: 7px;
@@ -573,6 +574,10 @@ p { text-wrap: pretty; }
   flex-wrap: wrap;
   gap: 6px;
 }
+
+.topics-grid { grid-template-columns: repeat(2, 1fr); }
+.topics-grid .focus:nth-child(n+3) { border-top: 1px solid var(--line); }
+.topics-grid .focus:nth-child(odd) { border-left: 0; }
 
 @media (max-width: 860px) {
   .focus-grid { grid-template-columns: 1fr; }
@@ -733,6 +738,30 @@ p { text-wrap: pretty; }
 .principles .num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--signal); padding-top: 3px; }
 .principles h3 { margin-bottom: var(--s-1); }
 .principles p { color: var(--text-2); font-size: 0.97rem; margin: 0; }
+
+/* Werdegang */
+.timeline { list-style: none; margin: var(--s-5) 0 var(--s-5); border-left: 1px solid var(--line-strong, var(--line)); }
+.tl-item { position: relative; padding: 0 0 var(--s-6) var(--s-5); }
+.tl-item:last-child { padding-bottom: var(--s-2); }
+.tl-item::before {
+  content: ''; position: absolute; left: -5px; top: 0.55em;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--signal);
+}
+.tl-item:first-child::before { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 0 4px var(--lime-soft); }
+.tl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); margin-bottom: var(--s-2); }
+.tl-head h3 { font-size: 1.1rem; }
+.tl-place { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
+.tl-roles { list-style: none; display: grid; gap: 2px; margin-bottom: var(--s-3); }
+.tl-roles li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-3); font-size: 0.95rem; }
+.tl-role { color: var(--text); }
+.tl-roles li:not(.current) .tl-role { color: var(--text-2); }
+.tl-roles li.current .tl-role::after { content: ' ●'; color: var(--lime); font-size: 0.7em; vertical-align: 0.15em; }
+.tl-period { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); white-space: nowrap; }
+.prose .tl-item p { font-size: 0.97rem; margin-bottom: var(--s-2); }
+.tl-points { list-style: none; display: grid; gap: var(--s-1); }
+.tl-points li { position: relative; padding-left: var(--s-4); color: var(--text-2); font-size: 0.93rem; }
+.tl-points li::before { content: '→'; position: absolute; left: 0; color: var(--signal); font-family: var(--font-mono); font-size: 0.85em; top: 0.1em; }
 
 .portrait {
   aspect-ratio: 1;

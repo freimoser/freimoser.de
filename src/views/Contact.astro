@@ -9,11 +9,18 @@ const l = t(lang);
 const copy = {
   de: {
     title: 'Kontakt — S. Thomas Freimoser | Freimoser',
-    description: 'Kontakt zu S. Thomas Freimoser: 30-Minuten-Gespräch über Calendly buchen oder über LinkedIn, X und GitHub schreiben.',
+    description: 'Kontakt zu S. Thomas Freimoser: 30-Minuten-Gespräch über Operations, KI-Automatisierung oder Digital Health per Calendly buchen oder über LinkedIn, X und GitHub schreiben.',
     label: 'Kontakt',
     h1a: 'Lass uns',
     h1b: 'reden.',
-    lead: 'Über KI-Projekte, Automatisierung und Datenformate im Gesundheitswesen tausche ich mich besonders gern aus.',
+    lead: 'Ob Betrieb skalieren, KI in Prozesse bringen oder Systeme im Gesundheitswesen verbinden: Ich tausche mich gern aus, mit Gründerinnen und Gründern, Operator-Kolleginnen und -Kollegen und allen, die an Digital Health bauen.',
+    topicsTitle: 'Worüber wir sprechen können',
+    topics: [
+      ['Operations & Skalierung', 'Customer Success, Support, Finanzen und HR in einem wachsenden SaaS-Unternehmen aufbauen, ohne dass der Overhead mitwächst.'],
+      ['KI im Betrieb', 'Wo Automatisierung und LLM-Agenten im Alltag wirklich Zeit sparen und wo nicht. Erfahrungen aus dem Umbau von Petleo zum AI-first-Unternehmen.'],
+      ['Interoperabilität', 'GDT, LDT, HL7, FHIR: Praxissoftware, Labore und Digital-Health-Apps zuverlässig verbinden.'],
+      ['Bootstrapping', 'Ein Health-Tech-Unternehmen ohne Risikokapital profitabel aufbauen, und wann eine Finanzierungsrunde doch der richtige Weg ist.'],
+    ],
     ctaTitle: '30 Minuten, per Video',
     ctaText: 'Der schnellste Weg: Such dir direkt einen freien Termin aus. Ein Satz zum Thema hilft mir bei der Vorbereitung.',
     meta: ['Google Meet', '30 min', 'DE / EN'],
@@ -29,11 +36,18 @@ const copy = {
   },
   en: {
     title: 'Contact — S. Thomas Freimoser | Freimoser',
-    description: 'Get in touch with S. Thomas Freimoser: book a 30-minute call via Calendly or write via LinkedIn, X and GitHub.',
+    description: 'Get in touch with S. Thomas Freimoser: book a 30-minute call on operations, AI automation or digital health via Calendly, or write via LinkedIn, X and GitHub.',
     label: 'Contact',
     h1a: 'Let\'s',
     h1b: 'talk.',
-    lead: 'I especially enjoy exchanges about AI projects, automation and healthcare data formats.',
+    lead: 'Whether it is scaling operations, bringing AI into processes or connecting healthcare systems: I am happy to talk, with founders, fellow operators and anyone building in digital health.',
+    topicsTitle: 'What we can talk about',
+    topics: [
+      ['Operations & scaling', 'Building customer success, support, finance and HR in a growing SaaS company without the overhead growing along with it.'],
+      ['AI in operations', 'Where automation and LLM agents really save time day to day, and where they do not. Lessons from turning Petleo into an AI-first company.'],
+      ['Interoperability', 'GDT, LDT, HL7, FHIR: reliably connecting practice software, laboratories and digital health apps.'],
+      ['Bootstrapping', 'Building a profitable health tech company without venture capital, and when a funding round is the right call after all.'],
+    ],
     ctaTitle: '30 minutes, on video',
     ctaText: 'The fastest way: pick a free slot directly. A sentence about the topic helps me prepare.',
     meta: ['Google Meet', '30 min', 'EN / DE'],
@@ -81,6 +95,23 @@ const jsonLd = {
           <div class="cta-meta">{copy.meta.map((m) => <span>— {m}</span>)}</div>
         </div>
         <a href={CALENDLY} target="_blank" rel="noopener" class="btn btn-primary">{l.book} <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--s-8);">
+    <div class="container">
+      <div class="section-head">
+        <h2>{copy.topicsTitle}</h2>
+      </div>
+      <div class="focus-grid topics-grid">
+        {copy.topics.map(([h, p], i) => (
+          <div class="focus">
+            <span class="num">0{i + 1}</span>
+            <h3>{h}</h3>
+            <p>{p}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

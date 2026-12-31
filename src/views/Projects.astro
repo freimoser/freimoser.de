@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { groups, allProjects, localize } from '../data/projects';
 import { buildDateIso } from '../data/build';
+import { yearsInHealthIt } from '../data/career';
 import { type Lang, path, t, SITE } from '../i18n';
 
 interface Props { lang: Lang }
@@ -16,7 +17,7 @@ const copy = {
     description: `Portfolio von S. Thomas Freimoser: ${n} eigene Websites, Apps und Tools, von Tiermedizin in Zahlen über BierDurst bis Meta Awards. Viele davon laufen komplett im Browser.`,
     label: 'Portfolio',
     h1: 'Projekte',
-    lead: 'Websites, Apps und Tools, die ich neben meinem Job selbst gebaut habe und betreibe. Alle live, alle mit eigenem Thema.',
+    lead: `Websites, Apps und Tools, die ich neben meiner Arbeit als COO und Gründer selbst baue und betreibe. Alle live, alle mit eigenem Thema. Viele davon kommen aus meiner Welt: ${yearsInHealthIt} Jahre Healthcare-IT, Praxissoftware und Tiermedizin.`,
     all: 'Alle',
     projects: 'Projekte',
   },
@@ -25,7 +26,7 @@ const copy = {
     description: `Portfolio of S. Thomas Freimoser: ${n} websites, apps and tools of his own, from Tiermedizin in Zahlen to BierDurst and Meta Awards. Many of them run entirely in the browser.`,
     label: 'Portfolio',
     h1: 'Projects',
-    lead: 'Websites, apps and tools I have built and run myself alongside my job. All live, each with its own topic. Most project sites are in German.',
+    lead: `Websites, apps and tools I build and run myself alongside my work as a COO and founder. All live, each with its own topic. Many come from my own field: ${yearsInHealthIt} years of healthcare IT, practice software and veterinary medicine. Most project sites are in German.`,
     all: 'All',
     projects: 'projects',
   },

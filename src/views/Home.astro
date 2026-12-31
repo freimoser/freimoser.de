@@ -5,6 +5,7 @@ import Faq from '../components/Faq.astro';
 import { featuredProjects, allProjects, groups, browserOnlyCount } from '../data/projects';
 import { faqMainEntity } from '../data/faq';
 import { buildDateIso } from '../data/build';
+import { yearsInHealthIt } from '../data/career';
 import { type Lang, path, t, SITE, CALENDLY, SOCIAL } from '../i18n';
 
 interface Props { lang: Lang }
@@ -14,39 +15,40 @@ const n = allProjects.length;
 
 const copy = {
   de: {
-    title: 'S. Thomas Freimoser — AI Engineering & Automation, München',
+    title: 'S. Thomas Freimoser — COO, Digital Health & KI-Automatisierung, München',
     description:
-      'S. Thomas Freimoser, VP Data Analytics & Automation bei Petleo. KI-gestützte Automatisierung, LLM-Agenten und Data Engineering — plus ' +
+      'S. Thomas Freimoser, Interim COO bei Petleo und Co-Founder der Flexchange-Medical GmbH. Digital Health, SaaS-Operations und KI-Automatisierung — plus ' +
       `${n} eigene Websites, Apps und Tools.`,
-    status: 'VP Data Analytics & Automation @ Petleo',
-    h1a: 'Ich baue <span class="nw">KI-Systeme</span>,',
-    h1b: 'die echte Arbeit abnehmen.',
+    status: 'Interim COO @ Petleo<span class="status-extra"> · Co-Founder @ Flexchange-Medical</span>',
+    h1a: 'Ich skaliere Unternehmen',
+    h1b: 'mit KI statt mit Overhead.',
     lead:
-      'Von autonomen Agenten bis zu belastbaren Daten-Pipelines: Ich verbinde künstliche Intelligenz mit ' +
-      `sauberen Daten — im Job bei Petleo und in ${n} eigenen Projekten, die ich selbst baue und betreibe.`,
+      `${yearsInHealthIt} Jahre Healthcare-IT, zwei Unternehmen mit aufgebaut, ${n} eigene Projekte: ` +
+      'Ich verbinde operative Verantwortung mit KI und sauberen Daten, damit Unternehmen wachsen, ohne dass der Overhead mitwächst.',
     ctaProjects: 'Projekte ansehen',
     spec: [
       ['name', 'S. Thomas Freimoser'],
-      ['rolle', 'VP Data Analytics & Automation'],
+      ['rolle', 'Interim COO · Petleo'],
+      ['firma', 'Co-Founder · Flexchange-Medical'],
       ['basis', 'München · remote-first'],
-      ['fokus', 'LLM-Agenten · Data Engineering'],
+      ['fokus', 'Operations · KI · Interoperabilität'],
       ['stack', 'Python · TypeScript · SQL · Astro'],
       ['projekte', `<span class="signal">●</span> ${n} live`],
     ],
     stats: [
-      [String(n), 'Live-Projekte'],
-      [String(browserOnlyCount), 'Tools ohne Upload'],
-      ['6', 'Medizinische Datenformate'],
-      ['5', 'KI-Modellfamilien im Einsatz'],
+      [String(yearsInHealthIt), 'Jahre Healthcare-IT'],
+      ['2.000+', 'Arztpraxen angebunden'],
+      ['~30', 'Mitarbeitende skaliert'],
+      [String(n), 'Eigene Live-Projekte'],
     ],
     focusLabel: 'Schwerpunkte',
     focusTitle: 'Woran ich arbeite',
-    focusIntro: 'Drei Themen, die sich durch alles ziehen, was ich baue — im Job wie in den eigenen Projekten.',
+    focusIntro: 'Drei Themen, die sich durch meine Arbeit ziehen — als COO, als Gründer und in den eigenen Projekten.',
     focus: [
       {
-        h: 'Data & Automation',
-        p: 'Bei Petleo verantworte ich Datenstrategie und Automatisierungs-Pipelines: von der Quelle über die Pipeline bis zu dem Bericht, auf den sich eine Entscheidung stützen lässt.',
-        tags: ['Analytics', 'Pipelines', 'Reporting'],
+        h: 'Operations & Skalierung',
+        p: 'Als COO bei Petleo habe ich Customer Success, Support, Finanzen und HR aufgebaut und das Unternehmen auf rund 30 Mitarbeitende skaliert, mit KPI-Reporting und Automatisierung statt immer mehr Köpfen.',
+        tags: ['COO', 'SaaS', 'KPI-Reporting'],
       },
       {
         h: 'KI-Agenten & LLMs',
@@ -54,8 +56,8 @@ const copy = {
         tags: ['Agenten', 'Multi-Model', 'OpenRouter'],
       },
       {
-        h: 'Privacy-first Tools',
-        p: `${browserOnlyCount} meiner Werkzeuge laufen komplett im Browser — ohne Konto, Server oder Upload. Besonders für sensible Formate aus Praxis und Klinik: GDT, LDT, HL7, FHIR, CDA, DICOM.`,
+        h: 'Digital Health & Interoperabilität',
+        p: `Mit Flexchange-Medical verbinde ich Praxissoftware, Labore und Digital-Health-Apps, im Einsatz in über 2.000 Arztpraxen. ${browserOnlyCount} meiner eigenen Tools laufen komplett im Browser, auch für GDT, LDT, HL7, FHIR und DICOM.`,
         tags: ['Browser-only', 'Digital Health', 'DSGVO'],
       },
     ],
@@ -64,50 +66,51 @@ const copy = {
     projIntro: `Eine Auswahl aus ${n} Websites, Apps und Datenprojekten in ${groups.length} Themenfeldern.`,
     projAll: 'Alle Projekte',
     aboutLabel: 'Über mich',
-    aboutTitle: 'Bootstrapped, pragmatisch, messbar.',
+    aboutTitle: 'Vom Praxis-Techniker zum COO.',
     aboutText:
-      'Aus München, remote. Hauptberuflich bringe ich bei Petleo Daten und Automatisierung zusammen, ' +
-      'nebenbei baue ich Produkte ohne Investoren und ohne Overhead. Der rote Faden: KI so einsetzen, ' +
-      'dass am Ende messbar Zeit oder Geld gespart wird.',
+      'Angefangen habe ich 2010 als EDV-Techniker in Arztpraxen. Heute führe ich als Interim COO den Betrieb von Petleo ' +
+      'und habe mit Flexchange-Medical ein profitables Health-Tech-Unternehmen ohne Risikokapital aufgebaut. ' +
+      'Der rote Faden: KI so einsetzen, dass am Ende messbar Zeit oder Geld gespart wird.',
     aboutMore: 'Mehr über mich',
     closingTitle: 'Lust auf Austausch?',
     closingLead:
-      'Über KI-Projekte, Automatisierung oder Datenformate im Gesundheitswesen spreche ich gern. Ein kurzer Call ist der schnellste Weg.',
+      'Über das Skalieren von Betrieb und Teams, KI-Automatisierung oder Interoperabilität im Gesundheitswesen spreche ich gern. Ein kurzer Call ist der schnellste Weg.',
   },
   en: {
-    title: 'S. Thomas Freimoser — AI Engineering & Automation, Munich',
+    title: 'S. Thomas Freimoser — COO, Digital Health & AI Automation, Munich',
     description:
-      'S. Thomas Freimoser, VP Data Analytics & Automation at Petleo. AI-driven automation, LLM agents and data engineering — plus ' +
+      'S. Thomas Freimoser, Interim COO at Petleo and co-founder of Flexchange-Medical GmbH. Digital health, SaaS operations and AI automation — plus ' +
       `${n} websites, apps and tools of his own.`,
-    status: 'VP Data Analytics & Automation @ Petleo',
-    h1a: 'I build AI systems',
-    h1b: 'that take real work off your plate.',
+    status: 'Interim COO @ Petleo<span class="status-extra"> · Co-founder @ Flexchange-Medical</span>',
+    h1a: 'I scale companies',
+    h1b: 'with AI instead of overhead.',
     lead:
-      'From autonomous agents to dependable data pipelines: I combine artificial intelligence with clean data — ' +
-      `in my day job at Petleo and in ${n} projects of my own that I build and run myself.`,
+      `${yearsInHealthIt} years in healthcare IT, two companies helped build, ${n} projects of my own: ` +
+      'I combine operational responsibility with AI and clean data, so companies can grow without their overhead growing too.',
     ctaProjects: 'See projects',
     spec: [
       ['name', 'S. Thomas Freimoser'],
-      ['role', 'VP Data Analytics & Automation'],
+      ['role', 'Interim COO · Petleo'],
+      ['company', 'Co-founder · Flexchange-Medical'],
       ['base', 'Munich · remote-first'],
-      ['focus', 'LLM agents · Data engineering'],
+      ['focus', 'Operations · AI · Interoperability'],
       ['stack', 'Python · TypeScript · SQL · Astro'],
       ['projects', `<span class="signal">●</span> ${n} live`],
     ],
     stats: [
-      [String(n), 'Live projects'],
-      [String(browserOnlyCount), 'Tools with no upload'],
-      ['6', 'Medical data formats'],
-      ['5', 'AI model families in use'],
+      [String(yearsInHealthIt), 'Years in healthcare IT'],
+      ['2,000+', 'Medical practices connected'],
+      ['~30', 'People scaled to'],
+      [String(n), 'Own live projects'],
     ],
     focusLabel: 'Focus',
     focusTitle: 'What I work on',
-    focusIntro: 'Three themes that run through everything I build — at work and in my own projects.',
+    focusIntro: 'Three themes that run through my work — as a COO, as a founder and in my own projects.',
     focus: [
       {
-        h: 'Data & Automation',
-        p: 'At Petleo I own data strategy and automation pipelines: from the source through the pipeline to the report a decision can actually rest on.',
-        tags: ['Analytics', 'Pipelines', 'Reporting'],
+        h: 'Operations & scaling',
+        p: 'As COO at Petleo I built customer success, support, finance and HR and scaled the company to around 30 people, with KPI reporting and automation instead of ever more headcount.',
+        tags: ['COO', 'SaaS', 'KPI reporting'],
       },
       {
         h: 'AI agents & LLMs',
@@ -115,8 +118,8 @@ const copy = {
         tags: ['Agents', 'Multi-model', 'OpenRouter'],
       },
       {
-        h: 'Privacy-first tools',
-        p: `${browserOnlyCount} of my tools run entirely in the browser — no account, server or upload. Especially for sensitive healthcare formats: GDT, LDT, HL7, FHIR, CDA, DICOM.`,
+        h: 'Digital health & interoperability',
+        p: `With Flexchange-Medical I connect practice software, laboratories and digital health apps, in use at more than 2,000 medical practices. ${browserOnlyCount} of my own tools run entirely in the browser, including for GDT, LDT, HL7, FHIR and DICOM.`,
         tags: ['Browser-only', 'Digital health', 'GDPR'],
       },
     ],
@@ -125,15 +128,15 @@ const copy = {
     projIntro: `A selection from ${n} websites, apps and data projects across ${groups.length} areas.`,
     projAll: 'All projects',
     aboutLabel: 'About',
-    aboutTitle: 'Bootstrapped, pragmatic, measurable.',
+    aboutTitle: 'From practice technician to COO.',
     aboutText:
-      'Based in Munich, working remotely. In my day job I bring data and automation together at Petleo; ' +
-      'on the side I build products without investors and without overhead. The common thread: using AI ' +
-      'so that time or money is measurably saved.',
+      'I started in 2010 as an IT technician in medical practices. Today I run operations at Petleo as Interim COO ' +
+      'and have built Flexchange-Medical into a profitable health tech company without venture capital. ' +
+      'The common thread: using AI so that time or money is measurably saved.',
     aboutMore: 'More about me',
     closingTitle: 'Up for a chat?',
     closingLead:
-      'I am always happy to talk about AI projects, automation or healthcare data formats. A short call is the fastest way.',
+      'I am always happy to talk about scaling operations and teams, AI automation or healthcare interoperability. A short call is the fastest way.',
   },
 }[lang];
 
@@ -169,12 +172,17 @@ const jsonLd = {
       url: `${SITE}/`,
       image: `${SITE}/og-image.png`,
       mainEntityOfPage: { '@id': `${new URL(path('about', lang), SITE).href}#profil` },
-      jobTitle: 'VP Data Analytics & Automation',
-      worksFor: { '@type': 'Organization', name: 'Petleo' },
+      jobTitle: ['Interim Chief Operating Officer', 'Co-Founder & Managing Director'],
+      worksFor: [
+        { '@type': 'Organization', name: 'Petleo' },
+        { '@id': `${SITE}/#flexchange-medical` },
+      ],
       address: { '@type': 'PostalAddress', addressLocality: 'München', addressCountry: 'DE' },
       knowsAbout: [
+        'Digital health',
+        'Healthcare interoperability',
+        'SaaS operations',
         'AI automation',
-        'Data engineering',
         'LLM agents',
         'Data analytics',
         'HL7',
@@ -182,6 +190,17 @@ const jsonLd = {
         'DICOM',
       ],
       sameAs: [SOCIAL.github, SOCIAL.linkedin, SOCIAL.x],
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE}/#flexchange-medical`,
+      name: 'Flexchange-Medical GmbH',
+      foundingDate: '2019',
+      founder: { '@id': `${SITE}/#person` },
+      description:
+        lang === 'de'
+          ? 'Interoperabilitäts-Infrastruktur für Digital-Health-Anwendungen, Labore und Praxissoftware.'
+          : 'Interoperability infrastructure for digital health apps, laboratories and practice software.',
     },
   ],
 };
@@ -192,7 +211,7 @@ const jsonLd = {
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <p class="status reveal">{copy.status}</p>
+        <p class="status reveal" set:html={copy.status} />
         <h1 class="reveal reveal-2"><Fragment set:html={copy.h1a} /><br /><span class="muted">{copy.h1b}</span></h1>
         <p class="lead reveal reveal-3">{copy.lead}</p>
         <div class="btn-row reveal reveal-4">

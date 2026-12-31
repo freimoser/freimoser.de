@@ -32,23 +32,45 @@ const faqItemsDe: FaqItem[] = [
   {
     q: 'Wer ist S. Thomas Freimoser?',
     a:
-      'Ich bin S. Thomas Freimoser, AI Engineer und bootstrapped Unternehmer aus München. ' +
-      'Hauptberuflich verantworte ich als VP Data Analytics & Automation bei Petleo die ' +
-      'Datenstrategie und die Automatisierungs-Pipelines des Unternehmens. Daneben baue und ' +
-      `betreibe ich ${anzahlProjekte} eigene Websites, Apps und Datenprojekte in Eigenregie. ` +
-      'Der rote Faden ist dabei immer derselbe: künstliche Intelligenz und saubere Daten so ' +
-      'einsetzen, dass am Ende messbar Zeit oder Geld gespart wird.',
+      'Ich bin S. Thomas Freimoser, Operator und Gründer aus München mit Schwerpunkt Digital ' +
+      'Health und SaaS. Ich bin Interim COO bei Petleo, einer Software für Tierarztpraxen, und ' +
+      'Co-Founder und Geschäftsführer der Flexchange-Medical GmbH, die Praxissoftware, Labore und ' +
+      'Digital-Health-Anwendungen miteinander verbindet. Daneben baue und betreibe ich ' +
+      `${anzahlProjekte} eigene Websites, Apps und Datenprojekte. Der rote Faden: künstliche ` +
+      'Intelligenz und saubere Daten so einsetzen, dass am Ende messbar Zeit oder Geld gespart wird.',
     link: { href: 'ueber-mich/', label: 'Mehr über mich' },
   },
   {
-    q: 'Was macht ein VP Data Analytics & Automation?',
+    q: 'Welchen beruflichen Hintergrund hat S. Thomas Freimoser?',
     a:
-      'Die Rolle verbindet zwei Dinge, die in vielen Unternehmen getrennt voneinander laufen: ' +
-      'Auswertung und Ausführung. Analytics heißt, die Zahlen eines Unternehmens verlässlich und ' +
-      'an einer Stelle verfügbar zu machen, von der Datenquelle über die Pipeline bis zu dem ' +
-      'Bericht, auf den sich eine Entscheidung wirklich stützen lässt. Automation heißt, die ' +
-      'wiederkehrenden Arbeitsschritte dahinter abzulösen, heute zunehmend mit LLM-Agenten. ' +
-      'Bei Petleo verantworte ich beides, von der Architektur bis zum laufenden Betrieb.',
+      'Ich arbeite seit 2010 in Healthcare-IT und Digital Health. Angefangen habe ich als ' +
+      'EDV-Techniker in Arztpraxen, danach folgten technische Leitung und eHealth-Projekte bei ' +
+      'P&L, SC Service Concept und MicroNova. Bei TeleClinic habe ich Abrechnung und technischen ' +
+      'Betrieb für den Schritt in die gesetzliche Krankenversicherung aufgebaut. 2019 habe ich ' +
+      'Flexchange-Medical mitgegründet, ohne Risikokapital und profitabel seit dem ersten vollen ' +
+      'Jahr. Bei Petleo bin ich 2021 als Late Co-Founder eingestiegen, war COO, VP Data Analytics ' +
+      '& Automation und bin seit Oktober 2025 Interim COO.',
+    link: { href: 'ueber-mich/', label: 'Zum Werdegang' },
+  },
+  {
+    q: 'Was macht die Flexchange-Medical GmbH?',
+    a:
+      'Flexchange-Medical liefert Interoperabilitäts-Infrastruktur für das Gesundheitswesen: ' +
+      'Sie verbindet Digital-Health-Anwendungen, Labore und Praxissoftware, damit Befunde, ' +
+      'Aufträge und Daten zuverlässig zwischen den Systemen fließen. Ich habe das Unternehmen ' +
+      '2019 mitgegründet und führe es als Geschäftsführer. Es ist ohne Risikokapital entstanden, ' +
+      'war ab dem ersten vollen Geschäftsjahr profitabel und ist heute in mehr als 2.000 ' +
+      'Arztpraxen im Einsatz, getragen von einem verteilten Team aus rund zehn Leuten.',
+  },
+  {
+    q: 'Wie wird ein Unternehmen AI-first?',
+    a:
+      'Bei Petleo habe ich diesen Umbau als VP Data Analytics & Automation geführt. Am Anfang ' +
+      'stehen keine Tools, sondern belastbare Zahlen: ein gemeinsames KPI- und Management-' +
+      'Reporting, damit sichtbar wird, wo Zeit und Geld wirklich hingehen. Danach werden die ' +
+      'wiederkehrenden Abläufe in Kundenbetrieb, Support, Finanzen und internen Prozessen ' +
+      'Schritt für Schritt automatisiert, zunehmend mit LLM-Agenten. Das Ziel ist, dass das ' +
+      'Unternehmen wachsen kann, ohne dass das Team im gleichen Maß mitwachsen muss.',
   },
   {
     q: 'Welche Projekte betreibt S. Thomas Freimoser?',
@@ -120,21 +142,44 @@ const faqItemsEn: FaqItem[] = [
   {
     q: 'Who is S. Thomas Freimoser?',
     a:
-      'I am S. Thomas Freimoser, an AI engineer and bootstrapped entrepreneur based in Munich. ' +
-      'In my day job as VP Data Analytics & Automation at Petleo I own the company’s data ' +
-      `strategy and automation pipelines. On the side I build and run ${anzahlProjekte} websites, ` +
-      'apps and data projects of my own. The common thread is always the same: using artificial ' +
-      'intelligence and clean data so that, in the end, time or money is measurably saved.',
+      'I am S. Thomas Freimoser, an operator and founder based in Munich, focused on digital ' +
+      'health and SaaS. I am Interim COO at Petleo, software for veterinary practices, and ' +
+      'co-founder and managing director of Flexchange-Medical GmbH, which connects practice ' +
+      'software, laboratories and digital health apps. On the side I build and run ' +
+      `${anzahlProjekte} websites, apps and data projects of my own. The common thread: using ` +
+      'artificial intelligence and clean data so that time or money is measurably saved.',
     link: { href: 'en/about/', label: 'More about me' },
   },
   {
-    q: 'What does a VP Data Analytics & Automation do?',
+    q: 'What is S. Thomas Freimoser’s professional background?',
     a:
-      'The role joins two things that run separately in many companies: analysis and execution. ' +
-      'Analytics means making a company’s numbers reliable and available in one place, from the ' +
-      'data source through the pipeline to the report a decision can actually rest on. ' +
-      'Automation means replacing the recurring work behind it, increasingly with LLM agents. ' +
-      'At Petleo I am responsible for both, from architecture to day-to-day operations.',
+      'I have worked in healthcare IT and digital health since 2010. I started as an IT ' +
+      'technician in medical practices, followed by technical lead and eHealth project roles at ' +
+      'P&L, SC Service Concept and MicroNova. At TeleClinic I built billing and technical ' +
+      'operations for its move into German statutory health insurance. In 2019 I co-founded ' +
+      'Flexchange-Medical, without venture capital and profitable since its first full year. I ' +
+      'joined Petleo in 2021 as a late co-founder, served as COO and VP Data Analytics & ' +
+      'Automation, and have been Interim COO since October 2025.',
+    link: { href: 'en/about/', label: 'See my career' },
+  },
+  {
+    q: 'What does Flexchange-Medical GmbH do?',
+    a:
+      'Flexchange-Medical provides interoperability infrastructure for healthcare: it connects ' +
+      'digital health apps, laboratories and practice software so that results, orders and data ' +
+      'flow reliably between systems. I co-founded the company in 2019 and run it as managing ' +
+      'director. It was built without venture capital, has been profitable since its first full ' +
+      'year and is now in use at more than 2,000 medical practices, run by a distributed team of ' +
+      'around ten people.',
+  },
+  {
+    q: 'How does a company become AI-first?',
+    a:
+      'At Petleo I led this shift as VP Data Analytics & Automation. It does not start with ' +
+      'tools but with reliable numbers: shared KPI and management reporting, so it becomes ' +
+      'visible where time and money really go. Then the recurring work in customer operations, ' +
+      'support, finance and internal processes is automated step by step, increasingly with LLM ' +
+      'agents. The goal is a company that can grow without its team having to grow at the same rate.',
   },
   {
     q: 'Which projects does S. Thomas Freimoser run?',
