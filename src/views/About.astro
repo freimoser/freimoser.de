@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { allProjects, browserOnlyCount } from '../data/projects';
-import { career, period, roleTitle, yearsInHealthIt } from '../data/career';
+import { career, education, volunteering, period, roleTitle, yearsInHealthIt } from '../data/career';
 import { buildDateIso } from '../data/build';
 import { type Lang, path, t, SITE, CALENDLY, SOCIAL } from '../i18n';
 
@@ -22,7 +22,7 @@ const copy = {
     label: 'Über mich',
     h1a: 'Wer ich bin &',
     h1b: 'was ich tue.',
-    lead: `Operator und Gründer aus München. Seit ${yearsInHealthIt} Jahren in Healthcare-IT und Digital Health — vom EDV-Techniker in Arztpraxen bis zum COO. Heute skaliere ich Betrieb, Teams und KI-gestützte Unternehmen.`,
+    lead: `Operator und Gründer aus München. Seit ${yearsInHealthIt} Jahren in Healthcare-IT und Digital Health — vom EDV-Techniker für Arztpraxen bis zum COO. Heute skaliere ich Betrieb, Teams und KI-gestützte Unternehmen.`,
     spec: [
       ['rolle', 'Interim COO · Petleo'],
       ['firma', 'Co-Founder · Flexchange-Medical'],
@@ -37,6 +37,7 @@ const copy = {
       `Und weil ich gern selbst baue: <strong>${n} eigene Websites, Apps und Datenprojekte</strong>, von Ratgebern mit Rechnern bis zu Viewern für medizinische Datenformate. Ohne Investoren, ohne Team, mit KI als Hebel.`,
     ],
     careerTitle: 'Werdegang',
+    eduTitle: 'Ausbildung & Engagement',
     driveTitle: 'Was mich antreibt',
     drive: [
       'KI ist kein Hype — sie ist das produktivste Werkzeug seit dem Internet. Als COO sehe ich jeden Tag, wo Prozesse, Daten und Teams an Grenzen stoßen. Genau dort setze ich KI und Automatisierung ein: damit ein Unternehmen wachsen kann, ohne dass der Overhead mitwächst.',
@@ -62,7 +63,7 @@ const copy = {
     label: 'About',
     h1a: 'Who I am &',
     h1b: 'what I do.',
-    lead: `Operator and founder based in Munich. ${yearsInHealthIt} years in healthcare IT and digital health — from IT technician in medical practices to COO. Today I scale operations, teams and AI-enabled businesses.`,
+    lead: `Operator and founder based in Munich. ${yearsInHealthIt} years in healthcare IT and digital health — from IT technician for medical practices to COO. Today I scale operations, teams and AI-enabled businesses.`,
     spec: [
       ['role', 'Interim COO · Petleo'],
       ['company', 'Co-founder · Flexchange-Medical'],
@@ -77,6 +78,7 @@ const copy = {
       `And because I like to build things myself: <strong>${n} websites, apps and data projects of my own</strong>, from guides with calculators to viewers for medical data formats. No investors, no team, with AI as the lever.`,
     ],
     careerTitle: 'Career',
+    eduTitle: 'Education & volunteering',
     driveTitle: 'What drives me',
     drive: [
       'AI is not hype — it is the most productive tool since the internet. As a COO I see every day where processes, data and teams hit their limits. That is exactly where I apply AI and automation: so a company can grow without its overhead growing along with it.',
@@ -119,6 +121,11 @@ const jsonLd = {
     ],
     homeLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'München', addressCountry: 'DE' } },
     knowsAbout: ['Digital health', 'Healthcare interoperability', 'SaaS operations', 'AI automation', 'LLM agents', 'Data analytics', 'HL7', 'FHIR'],
+    hasCredential: education.map((e) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: e.title[lang],
+      recognizedBy: { '@type': 'EducationalOrganization', name: e.school },
+    })),
     sameAs: [SOCIAL.github, SOCIAL.linkedin, SOCIAL.x],
   },
 };
@@ -161,6 +168,22 @@ const jsonLd = {
             </li>
           ))}
         </ol>
+
+        <h2>{copy.eduTitle}</h2>
+        <ul class="edu">
+          {education.map((e) => (
+            <li>
+              <h3>{e.title[lang]}</h3>
+              <span class="tl-period">{e.school} · {e.years}</span>
+              {e.note && <p>{e.note[lang]}</p>}
+            </li>
+          ))}
+          <li>
+            <h3>{volunteering.title[lang]}</h3>
+            <span class="tl-period">{volunteering.years}</span>
+            <p>{volunteering.note[lang]}</p>
+          </li>
+        </ul>
         <p><a href={SOCIAL.linkedin} target="_blank" rel="noopener me" class="text-link">{copy.linkedin} →</a></p>
 
         <h2>{copy.driveTitle}</h2>

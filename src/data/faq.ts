@@ -44,12 +44,13 @@ const faqItemsDe: FaqItem[] = [
     q: 'Welchen beruflichen Hintergrund hat S. Thomas Freimoser?',
     a:
       'Ich arbeite seit 2010 in Healthcare-IT und Digital Health. Angefangen habe ich als ' +
-      'EDV-Techniker in Arztpraxen, danach folgten technische Leitung und eHealth-Projekte bei ' +
+      'EDV-Techniker für Arztpraxen, danach folgten technische Leitung und eHealth-Projekte bei ' +
       'P&L, SC Service Concept und MicroNova. Bei TeleClinic habe ich Abrechnung und technischen ' +
       'Betrieb für den Schritt in die gesetzliche Krankenversicherung aufgebaut. 2019 habe ich ' +
       'Flexchange-Medical mitgegründet, ohne Risikokapital und profitabel seit dem ersten vollen ' +
       'Jahr. Bei Petleo bin ich 2021 als Late Co-Founder eingestiegen, war COO, VP Data Analytics ' +
-      '& Automation und bin seit Oktober 2025 Interim COO.',
+      '& Automation und bin seit Oktober 2025 Interim COO. Von der Ausbildung her bin ich staatlich ' +
+      'geprüfter Informatiktechniker (DQR-Niveau 6).',
     link: { href: 'ueber-mich/', label: 'Zum Werdegang' },
   },
   {
@@ -154,12 +155,13 @@ const faqItemsEn: FaqItem[] = [
     q: 'What is S. Thomas Freimoser’s professional background?',
     a:
       'I have worked in healthcare IT and digital health since 2010. I started as an IT ' +
-      'technician in medical practices, followed by technical lead and eHealth project roles at ' +
+      'technician for medical practices, followed by technical lead and eHealth project roles at ' +
       'P&L, SC Service Concept and MicroNova. At TeleClinic I built billing and technical ' +
       'operations for its move into German statutory health insurance. In 2019 I co-founded ' +
       'Flexchange-Medical, without venture capital and profitable since its first full year. I ' +
       'joined Petleo in 2021 as a late co-founder, served as COO and VP Data Analytics & ' +
-      'Automation, and have been Interim COO since October 2025.',
+      'Automation, and have been Interim COO since October 2025. By training I am a ' +
+      'state-certified IT engineer (EQF level 6).',
     link: { href: 'en/about/', label: 'See my career' },
   },
   {

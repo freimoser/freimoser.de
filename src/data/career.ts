@@ -77,7 +77,10 @@ export const career: Station[] = [
   {
     org: 'TeleClinic',
     place: { de: 'München', en: 'Munich' },
-    roles: [{ title: 'Billing & Technical Operations Manager', from: '2019-04', to: '2021-09' }],
+    roles: [
+      { title: 'Billing & Technical Operations Manager', from: '2019-04', to: '2021-09' },
+      { title: 'Freelancer IT-Infrastruktur', titleEn: 'Freelancer, IT infrastructure', from: '2018-12', to: '2019-03' },
+    ],
     summary: {
       de: 'Abrechnung und technischen Betrieb für den Schritt der Telemedizin in die gesetzliche Krankenversicherung aufgebaut.',
       en: 'Built billing and technical operations for the telemedicine provider’s move into German statutory health insurance.',
@@ -101,6 +104,7 @@ export const career: Station[] = [
     roles: [
       { title: 'Specialist Customer Success eHealth', from: '2017-11', to: '2019-04' },
       { title: 'Lead Project Executive eHealth Solutions', from: '2015-09', to: '2017-11' },
+      { title: 'Project Executive eHealth Solutions', from: '2013-09', to: '2015-09' },
       { title: 'Technical Lead', from: '2012-01', to: '2013-09' },
       { title: 'EDV-Techniker', titleEn: 'IT Technician', from: '2010-07', to: '2011-12' },
     ],
@@ -113,17 +117,50 @@ export const career: Station[] = [
         'Praxissoftware, Datenmigrationen, Schulungen und Support für Arztpraxen',
         'Einführung von VisioDoc, später ViViAN, mitgestaltet',
         'Komplexe Healthcare-IT-Projekte und Kundenbeziehungen verantwortet',
-        'Parallel dazu Vollzeit-IT-Weiterbildung auf DQR-Niveau 6 abgeschlossen',
+        'Parallel dazu in Vollzeit den Abschluss als staatlich geprüfter Informatiktechniker gemacht',
       ],
       en: [
         'Practice software, data migrations, training and support for medical practices',
         'Helped roll out VisioDoc, which later became ViViAN',
         'Led complex healthcare IT projects and customer relationships',
-        'Completed a full-time IT qualification at EQF level 6 alongside',
+        'Completed a full-time qualification as a state-certified IT engineer alongside',
       ],
     },
   },
 ];
+
+export interface Education {
+  title: { de: string; en: string };
+  school: string;
+  years: string;
+  note?: { de: string; en: string };
+}
+
+export const education: Education[] = [
+  {
+    title: { de: 'Staatlich geprüfter Informatiktechniker', en: 'State-certified IT engineer (Informatiktechniker)' },
+    school: 'GBS-Technikum',
+    years: '2013 – 2015',
+    note: {
+      de: 'DQR/EQR-Niveau 6, dieselbe Niveaustufe wie ein Bachelor. Softwareentwicklung, Systemtechnik und technische Projektleitung.',
+      en: 'EQF/DQR level 6, the same level as a bachelor’s degree. Software development, systems engineering and technical project leadership.',
+    },
+  },
+  {
+    title: { de: 'Staatlich geprüfter technischer Assistent für Informatik', en: 'State-certified technical assistant in computer science' },
+    school: 'GBS Berufsschule',
+    years: '2008 – 2010',
+  },
+];
+
+export const volunteering = {
+  title: { de: 'Mentor beim #WirVsVirus-Hackathon', en: 'Mentor at the #WirVsVirus hackathon' },
+  years: '2020',
+  note: {
+    de: 'Hackathon und Umsetzungsprogramm gemeinsam mit der Bundesregierung in der Corona-Krise.',
+    en: 'Hackathon and implementation programme run with the German federal government during the Covid-19 crisis.',
+  },
+};
 
 const MONTHS = {
   de: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'],
@@ -141,4 +178,6 @@ export const period = (r: Role, lang: Lang) =>
 export const roleTitle = (r: Role, lang: Lang) => (lang === 'en' && r.titleEn ? r.titleEn : r.title);
 
 /** Jahre in Healthcare-IT & Digital Health seit dem Berufseinstieg. */
-export const yearsInHealthIt = new Date().getUTCFullYear() - 2010;
+// Einstieg im Juli 2010: Vor Juli zählt das laufende Jahr noch nicht als voll.
+const now = new Date();
+export const yearsInHealthIt = now.getUTCFullYear() - 2010 - (now.getUTCMonth() < 6 ? 1 : 0);

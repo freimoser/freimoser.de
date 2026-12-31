@@ -740,6 +740,12 @@ p { text-wrap: pretty; }
 .principles p { color: var(--text-2); font-size: 0.97rem; margin: 0; }
 
 /* Werdegang */
+.edu { list-style: none; display: grid; border-top: 1px solid var(--line); margin: var(--s-5) 0; }
+.edu li { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.edu h3 { font-size: 1.05rem; margin-bottom: 2px; }
+.edu .tl-period { white-space: normal; }
+.prose .edu p { font-size: 0.97rem; margin: var(--s-2) 0 0; }
+
 .timeline { list-style: none; margin: var(--s-5) 0 var(--s-5); border-left: 1px solid var(--line-strong, var(--line)); }
 .tl-item { position: relative; padding: 0 0 var(--s-6) var(--s-5); }
 .tl-item:last-child { padding-bottom: var(--s-2); }
